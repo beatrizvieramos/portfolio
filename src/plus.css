@@ -1,0 +1,224 @@
+/* ======================================================================
+   VISUAL "PLUS" — TESTE (branch plus-visual-teste)
+   Só estética (tokens, tipografia, bordas, grade, movimento). Estrutura/ordem das seções intactas.
+   Marca: rosa/verde só em pontos específicos (cursor ao clicar, selos, botões, arco do hero, status).
+   Para descartar: apague este arquivo, o import em main.tsx e a seta em ProjectCard.tsx.
+   ====================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap');
+
+html:not([data-theme="dark"]){
+  --ink:#1B1B1B; --ink-soft:#262626; --paper:#F7F7F6; --mist:#EFEFED; --gray:#6E6E6B; --line:rgba(27,27,27,.10);
+  --card:#FFFFFF; --nav-bg:rgba(247,247,246,.8); --ghost:#EFEFED; --focus:#1B1B1B;
+  --pink-soft:#EFEFED; --skel-a:#EFEFED; --skel-b:#F7F7F6; --dghost:#262626;
+  --sh-nav:0 1px 0 rgba(27,27,27,.05); --sh-fab:0 8px 24px rgba(27,27,27,.1); --sh-pop:0 18px 40px rgba(27,27,27,.08);
+}
+html[data-theme="dark"]{
+  --ink:#EEEEEC; --paper:#121212; --mist:#191919; --gray:#9A9A96; --line:rgba(238,238,236,.10); --card:#1A1A1A;
+  --dsurf:#1A1A1A; --nav-bg:rgba(18,18,18,.82); --ghost:#191919; --focus:#EEEEEC; --pink-soft:#1E1E1E;
+}
+:root{--font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--display:'Montserrat','Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+body{font-family:var(--font)}
+
+/* grade fina de fundo, entra suave no carregamento (como a referência) */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:calc(100% / 16) 96px;opacity:.5;animation:gridIn 1.4s var(--ease) both}
+@keyframes gridIn{from{opacity:0;transform:scale(1.02)}to{opacity:.5;transform:none}}
+#root{position:relative;z-index:1}
+
+/* tipografia: Montserrat pesado nos títulos */
+.h1,.h2,.h3,.h4,h1,h2,h3{font-family:var(--display)}
+.h1{font-weight:800;letter-spacing:-.045em;line-height:.92}
+.h2{font-weight:800;letter-spacing:-.035em}
+.h3,.h4{font-weight:700;letter-spacing:-.02em}
+.label{letter-spacing:.14em;font-weight:500}
+
+/* NOME: minúsculo, Montserrat extra-bold com tracking apertado (hero e rodapé) */
+.hero .name{font-family:var(--display);font-weight:800;text-transform:lowercase;letter-spacing:-.055em;line-height:.9;font-size:clamp(120px,21vw,340px)}
+.name--outline{-webkit-text-stroke-width:1.6px}
+.fname{font-family:var(--display);font-style:normal;font-weight:800;text-transform:lowercase;letter-spacing:-.05em;font-size:min(14.5vw,236px);line-height:.9}
+.fname span{-webkit-text-stroke-width:1.6px}
+
+/* CURSOR: estrela preta; vira rosa ao passar por algo clicável */
+.star-cursor svg path{fill:#0A0909;stroke:#fff;stroke-width:1.5;transition:fill .2s ease,stroke .2s ease}
+.star-cursor.big svg path{fill:#FFB9DA;stroke:#0A0909;stroke-width:2}
+html[data-theme="dark"] .star-cursor svg path{fill:#0A0909;stroke:#fff}
+html[data-theme="dark"] .star-cursor.big svg path{fill:#FFB9DA;stroke:#0A0909}
+
+/* menu: pílula chapada com borda fina; entra de cima */
+.nav{border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:navIn .8s var(--ease) both}
+@keyframes navIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+.btn{font-weight:600;letter-spacing:-.005em}
+.btn:hover{transform:translateY(-3px)}
+.chip{background:transparent;border-color:var(--line);letter-spacing:.1em;font-weight:500}
+
+/* ---------- menos rosa e verde: blocos grandes viram neutros; cor só em detalhes ---------- */
+.tile-cta,.focus--pink,.focus--soft,.group--pink,.b--list--pink,.acard--pink,.pcard--2{background:var(--mist)!important;color:var(--ink)}
+.focus--green,.b--stat[style*="--green-fill"]{background:#1B1B1B!important;color:#fff!important}
+.b--stat[style*="--pink"]{background:var(--card)!important;border:1px solid var(--line)}
+.focus--green .num{color:var(--pink)}
+.b--photo{background-color:var(--mist)}
+.exp:hover{background:var(--mist)}
+.hero__todo{background:var(--card)}
+html:not([data-theme="dark"]) :is(.band,.b--statement,.dark-card,.footer,.about-cta,.focus--ink){background:#1B1B1B}
+::selection{background:var(--pink);color:#1B1B1B}
+
+/* ---------- CARDS DE PORTFÓLIO ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:14px;
+  transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:var(--ink);box-shadow:0 24px 48px -24px rgba(27,27,27,.28)}
+.card .scene{border-radius:20px}
+.card:hover .scene{border-radius:20px}
+.card:hover .scene__inner{transform:scale(1.05)}
+.badge{left:14px;top:14px;background:var(--card);border:1px solid var(--line);padding:6px 12px;font-size:11px;letter-spacing:.12em;font-weight:500}
+.linkpill{display:none}
+.card__info{margin:18px 8px 0;align-items:center}
+.card__title{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.025em;line-height:1.15}
+.card:hover .card__title{color:var(--ink)}
+.card__arrow{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s,transform .4s var(--ease)}
+.card__arrow svg{width:16px;height:16px}
+.card:hover .card__arrow{background:var(--pink);border-color:var(--pink);color:#1B1B1B;transform:translate(2px,-2px) rotate(0)}
+.card .chips{margin:14px 8px 8px;gap:6px}
+.card .chip{padding:5px 11px;font-size:11px;border-color:var(--line);color:var(--gray)}
+.card:hover .chip{border-color:var(--line);color:var(--ink)}
+@media (max-width:760px){.card{border-radius:24px;padding:10px}.card__title{font-size:21px}}
+
+@media (prefers-reduced-motion:reduce){body::before,.nav{animation:none}}
+
+/* nome: rodapé sólido (como a referência) e hero outline com tracking menos apertado para não sobrepor traços */
+.fname{letter-spacing:-.045em}
+.fname span{color:#F7F7F6;-webkit-text-stroke:0}
+.fname span:hover{color:var(--pink);-webkit-text-stroke:0}
+.hero .name--outline{letter-spacing:-.025em}
+.fname .sp{width:.34em}
+
+/* ---- ajustes 2 ---- */
+/* nome do hero preenchido, igual ao rodapé */
+.name--outline{color:var(--ink);-webkit-text-stroke:0}
+.name--outline .ch:hover{color:var(--pink)}
+/* cursor: preto → azul ao passar por link, menu, botão e cards */
+.star-cursor.big svg path,html[data-theme="dark"] .star-cursor.big svg path{fill:#3D6BFF;stroke:#fff;stroke-width:1.5}
+/* grade de fundo bem mais sutil */
+body::before{opacity:.22;background-image:linear-gradient(rgba(27,27,27,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(27,27,27,.5) 1px,transparent 1px)}
+html[data-theme="dark"] body::before{background-image:linear-gradient(rgba(238,238,236,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(238,238,236,.5) 1px,transparent 1px)}
+@keyframes gridIn{from{opacity:0}to{opacity:.22}}
+
+/* --line virou translúcido: textos/pontos que usavam --line como COR sólida precisam de valor próprio */
+.focus--ink p,.focus--green p,.lang--dark .lang__btn,.pcard--4 .pcard__d{color:#E6E6E6}
+.tdot::before,.pdot::before{background:#CFCFCB}
+html[data-theme="dark"] :is(.tdot,.pdot)::before{background:#4A4A47}
+.tdot[aria-current=true]::before,.pdot[aria-current=true]::before{background:var(--ink)}
+
+/* ---- ajustes 3 ---- */
+.star-cursor.big svg path,html[data-theme="dark"] .star-cursor.big svg path{fill:#FFB9DA;stroke:#0A0909;stroke-width:1.8}
+body::before{opacity:.06}
+@keyframes gridIn{from{opacity:0}to{opacity:.06}}
+
+/* ---- Ghost Title: mesma voz do nome (Montserrat extra-bold, minúsculo, tracking apertado), um pouco mais legível ---- */
+.sec-title .ghost{font-family:var(--display);font-weight:800;text-transform:lowercase;letter-spacing:-.055em;line-height:.9;font-size:clamp(80px,14.5vw,236px);color:rgba(27,27,27,.055)}
+.dark-card .sec-title .ghost{color:rgba(255,255,255,.06)}
+html[data-theme="dark"] .sec-title .ghost{color:rgba(238,238,236,.05)}
+
+/* Ghost Title igual ao layout do Figma: Montserrat ExtraBold, MAIÚSCULO, 210px, tracking -4%, cor #EFEFED */
+.sec-title .ghost{font-family:var(--display);font-weight:800;text-transform:none;letter-spacing:-.04em;line-height:.95;font-size:clamp(70px,13vw,210px);color:#EFEFED}
+.dark-card .sec-title .ghost{color:#262626}
+html[data-theme="dark"] .sec-title .ghost{color:#1C1C1C}
+
+/* ======================================================================
+   CONTATO — entrada por scroll (ref.: sarahaliriel.work): o fundo escuro cresce de um ponto e preenche a tela,
+   depois o texto digita e os botões entram em sequência. Progresso vem de --p (0→1) em ContactStage.tsx.
+   ====================================================================== */
+.cx{--p:0;padding:0;height:260vh;position:relative}
+.cx__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  --ink:#F7F7F6;--paper:#1B1B1B;--gray:#A8A8A4;--line:rgba(247,247,246,.18);--green:#FFB9DA}
+.cx__bg{position:absolute;inset:0;background:#1B1B1B;will-change:clip-path}
+.cx__bg{clip-path:circle(calc(4vmax + min(var(--p) / .5, 1) * 120vmax) at 70% 58%)}
+.cx__body{position:relative;z-index:1;width:100%;color:#F7F7F6}
+.cx .big{margin:20px 0 36px;min-height:2em;color:#F7F7F6}
+.cx .big .g,.cx .label.g{color:#FFB9DA}
+.cx .info3{margin-top:48px;padding-top:28px}
+.cx .btn--pink{color:#1B1B1B}
+.cx .btn--outline{color:#F7F7F6;border-color:rgba(247,247,246,.5)}
+.cx .btn--outline:hover{background:#F7F7F6;color:#1B1B1B}
+/* conteúdo escondido até o fundo cobrir a tela */
+.cx .label,.cx .info3{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.cx .btns .btn{opacity:0;transform:translateX(-30vw) scale(.72);transition:opacity .6s var(--ease),transform .9s var(--ease),background .25s,color .25s}
+.cx[data-on="true"] .label,.cx[data-on="true"] .info3{opacity:1;transform:none}
+.cx[data-on="true"] .label{transition-delay:.05s}
+.cx[data-on="true"] .btns .btn{opacity:1;transform:none}
+.cx[data-on="true"] .btns .btn:nth-child(1){transition-delay:.9s,.9s,0s,0s}
+.cx[data-on="true"] .btns .btn:nth-child(2){transition-delay:1.05s,1.05s,0s,0s}
+.cx[data-on="true"] .btns .btn:nth-child(3){transition-delay:1.2s,1.2s,0s,0s}
+.cx[data-on="true"] .btns .btn:nth-child(4){transition-delay:1.35s,1.35s,0s,0s}
+.cx[data-on="true"] .info3{transition-delay:1.6s}
+.cx[data-on="true"] .btns .btn:hover{transform:translateY(-3px)}
+@media (max-width:760px){.cx{height:220vh}.cx .info3{grid-template-columns:1fr;gap:16px;margin-top:28px}.cx .btns .btn{transform:translateX(-40vw) scale(.72)}}
+@media (prefers-reduced-motion:reduce){.cx{height:auto}.cx__stage{position:relative;height:auto;min-height:100svh;padding:96px 0}.cx__bg{clip-path:none}.cx .label,.cx .info3,.cx .btns .btn{opacity:1;transform:none;transition:none}}
+
+/* post-it "to-do" um pouco mais baixo */
+.hero__todo{top:44%}
+
+/* ---------- lote 4 ---------- */
+/* logo do menu em preto (tema claro) */
+html:not([data-theme="dark"]) .nav__logo img{filter:brightness(0)}
+
+/* botões claros e linha de botões dentro do contato escuro (usado também na página Sobre) */
+.cx .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cx .btn--light{background:#F7F7F6;color:#1B1B1B}
+.cx .btn--light:hover{background:#FFB9DA}
+.cx .btn--dark{background:#F7F7F6;color:#1B1B1B}
+@media (max-width:760px){.cx .btns{flex-direction:column;align-items:center}.cx .btns .btn{width:100%;max-width:340px;justify-content:center}}
+
+/* Perfil: mesma voz do nome do hero (Montserrat extra-bold, tracking apertado, preenchido) */
+.words b{font-family:var(--display);font-weight:800;letter-spacing:-.055em;line-height:.92}
+.words .o{color:#BDBDB9;-webkit-text-stroke:0}
+html[data-theme="dark"] .words .o{color:#4A4A47}
+.words .g{color:var(--green)}
+
+/* ícones de ferramentas no hero: discretos, flutuando devagar */
+.hero__tool{position:absolute;z-index:3;width:clamp(36px,3.4vw,54px);aspect-ratio:1;border-radius:16px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 10px 26px -10px rgba(27,27,27,.18);display:grid;place-items:center;opacity:.92;animation:toolFloat 7s ease-in-out infinite}
+.hero__tool img{width:52%;height:52%;object-fit:contain}
+@keyframes toolFloat{50%{transform:translateY(-10px)}}
+@media (max-width:900px){.hero__tool{display:none}}
+@media (prefers-reduced-motion:reduce){.hero__tool{animation:none}}
+
+/* tablet/celular: nome do hero cabe na largura (o clamp de 120px mínimo estourava) */
+@media (max-width:900px){.hero .name{font-size:22vw;letter-spacing:-.05em}.hero .name--outline{letter-spacing:-.03em}}
+@media (max-width:760px){.fname{font-size:13vw}}
+@media (max-width:1100px){.fname{font-size:12.4vw}}
+
+/* setinhas de cursor com rótulo (ref.): sutis, em movimento leve */
+.hero__ptr{position:absolute;z-index:3;display:flex;align-items:flex-start;gap:2px;pointer-events:none;animation:ptrDrift 9s ease-in-out infinite}
+.hero__ptr svg{width:16px;height:16px;flex:none;fill:#1B1B1B;stroke:#fff;stroke-width:1.2;stroke-linejoin:round;margin-top:-4px}
+.hero__ptr b{margin:14px 0 0 -2px;padding:4px 10px;border-radius:7px;background:var(--card);border:1px solid var(--line);font:600 11px/1.2 var(--font);letter-spacing:.02em;color:#1B1B1B;white-space:nowrap}
+.hero__ptr--pink svg{fill:#FFB9DA;stroke:#1B1B1B}
+.hero__ptr--green svg{fill:#2B6349}
+.hero__ptr--pink b{background:#FFB9DA;border-color:transparent}
+.hero__ptr--green b{background:#2B6349;border-color:transparent;color:#fff}
+@keyframes ptrDrift{0%,100%{transform:translate(0,0)}30%{transform:translate(8px,-6px)}65%{transform:translate(-5px,5px)}}
+@media (max-width:900px){.hero__ptr{display:none}}
+@media (prefers-reduced-motion:reduce){.hero__ptr{animation:none}}
+
+/* bloco de informações do hero reorganizado: pílula → "agora" → funções em linha única com filete */
+.hero__intro{width:min(620px,48%)}
+.hero__status{gap:12px;margin-bottom:18px}
+.hero__intro>.label{white-space:nowrap;font-size:11px;letter-spacing:.14em;margin:0;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:900px){.hero__intro>.label{white-space:normal}}
+
+/* nome do hero com leve transparência (85%); keyframes redefinidos para a animação de entrada terminar nesse valor */
+@keyframes fromL{from{opacity:0;transform:translateX(-18%)}to{opacity:.85;transform:none}}
+@keyframes fromR{from{opacity:0;transform:translateX(18%)}to{opacity:.85;transform:none}}
+
+/* chip "AGORA": texto centralizado (compensa o espaço final do letter-spacing) */
+.now__chip{display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:8px 14px 8px 16px;color:#1B1B1B;border:0}
+.hero__intro .now__chip{color:#1B1B1B;margin:0}
+
+/* rodapé: nome com leve transparência; hero: nome um pouco menor */
+.fname span{opacity:.88}
+.hero .name{font-size:clamp(112px,19.6vw,318px)}
+@media (max-width:900px){.hero .name{font-size:21vw}}
+/* título do contato só aparece com a seção ativa (evita texto branco/rosa solto sobre o fundo claro ao voltar o scroll) */
+.cx .big{opacity:0;transition:opacity .3s}
+.cx[data-on="true"] .big{opacity:1}
+@media (prefers-reduced-motion:reduce){.cx .big{opacity:1}}
