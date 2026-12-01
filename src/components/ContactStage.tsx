@@ -26,10 +26,13 @@ export function ContactStage({ children }: { children: (on: boolean) => ReactNod
       if (next !== state) { state = next; setOn(next); }
     };
     const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+    // o círculo nasce na estrela do mouse: origem = posição do cursor (some a "bolinha" parada; raio começa em 0)
+    const move = (e: MouseEvent) => { el.style.setProperty('--ox', e.clientX + 'px'); el.style.setProperty('--oy', e.clientY + 'px'); };
     update();
     addEventListener('scroll', req, { passive: true });
     addEventListener('resize', req);
-    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', req); removeEventListener('resize', req); };
+    addEventListener('mousemove', move, { passive: true });
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', req); removeEventListener('resize', req); removeEventListener('mousemove', move); };
   }, []);
 
   return (

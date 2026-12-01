@@ -132,7 +132,7 @@ html[data-theme="dark"] .sec-title .ghost{color:#1C1C1C}
 .cx__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;
   --ink:#F7F7F6;--paper:#1B1B1B;--gray:#A8A8A4;--line:rgba(247,247,246,.18);--green:#FFB9DA}
 .cx__bg{position:absolute;inset:0;background:#1B1B1B;will-change:clip-path}
-.cx__bg{clip-path:circle(calc(4vmax + min(var(--p) / .5, 1) * 120vmax) at 70% 58%)}
+.cx__bg{clip-path:circle(calc(min(var(--p) / .5, 1) * 130vmax) at var(--ox,50%) var(--oy,55%))}
 .cx__body{position:relative;z-index:1;width:100%;color:#F7F7F6}
 .cx .big{margin:20px 0 36px;min-height:2em;color:#F7F7F6}
 .cx .big .g,.cx .label.g{color:#FFB9DA}
