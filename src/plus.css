@@ -229,3 +229,22 @@ html[data-theme="dark"] .words .o{color:#4A4A47}
 
 /* CTAs de contato: grade sutil sobre o fundo escuro (diferencia do rodapé, que é liso) */
 .cx__bg{background-color:#1B1B1B;background-image:linear-gradient(rgba(247,247,246,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(247,247,246,.055) 1px,transparent 1px);background-size:calc(100% / 16) 96px}
+
+/* ---------- TEMA ESCURO: superfícies neutras precisam dos tokens escuros (as regras antigas forçavam texto escuro nelas) ---------- */
+html[data-theme="dark"] :is(.tile-cta,.focus--pink,.focus--soft,.group--pink,.b--list--pink,.acard--pink,.pcard--2,.b--stat[style*="--pink"],.hero__todo,.group,.b--list,.focus--soft){
+  --ink:#EEEEEC;--paper:#121212;--gray:#9A9A96;--line:rgba(238,238,236,.12);--green:#6FB58F;
+  color:#EEEEEC;background:#1A1A1A!important;border:1px solid rgba(238,238,236,.10)}
+html[data-theme="dark"] .hero__todo{box-shadow:0 10px 22px rgba(0,0,0,.5)}
+html[data-theme="dark"] .pcard--2 .pcard__d,html[data-theme="dark"] .group .label{color:#9A9A96}
+html[data-theme="dark"] .card .badge{background:#1A1A1A;color:#EEEEEC;border-color:rgba(238,238,236,.14)}
+.words .o{color:#A8A8A4}
+html[data-theme="dark"] .words .o{color:#6C6C68}
+
+/* hero no tema escuro: tiles e rótulos claros (logos escuros como o Notion precisam de fundo claro), setas claras */
+html[data-theme="dark"] .hero__tool{background:#F7F7F6;border-color:transparent;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
+html[data-theme="dark"] .hero__ptr b{background:#F7F7F6;border-color:transparent;color:#1B1B1B}
+html[data-theme="dark"] .hero__ptr svg{fill:#F7F7F6;stroke:#121212}
+html[data-theme="dark"] .hero__ptr--pink b{background:#FFB9DA;color:#1B1B1B}
+html[data-theme="dark"] .hero__ptr--pink svg{fill:#FFB9DA;stroke:#121212}
+html[data-theme="dark"] .hero__ptr--green b{background:#2B6349;color:#fff}
+html[data-theme="dark"] .hero__ptr--green svg{fill:#6FB58F;stroke:#121212}
