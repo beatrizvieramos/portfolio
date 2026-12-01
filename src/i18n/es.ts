@@ -25,7 +25,7 @@ export const es: Partial<Dict> = {
   'foot.based': 'Aracaju, SE',
   'foot.remote': 'Disponible de forma remota',
   'foot.top': 'Volver arriba',
-  'foot.copy': '© 2026 Beatriz Vieira Ramos',
+  'foot.copy': '© 2027 Beatriz Vieira Ramos',
 
   'fab.label': 'Contáctame',
   'fab.aria': 'Contáctame por WhatsApp',

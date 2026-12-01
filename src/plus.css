@@ -128,11 +128,11 @@ html[data-theme="dark"] .sec-title .ghost{color:#1C1C1C}
    CONTATO — entrada por scroll (ref.: sarahaliriel.work): o fundo escuro cresce de um ponto e preenche a tela,
    depois o texto digita e os botões entram em sequência. Progresso vem de --p (0→1) em ContactStage.tsx.
    ====================================================================== */
-.cx{--p:0;padding:0;height:260vh;position:relative}
+.cx{--p:0;padding:0;height:230vh;position:relative}
 .cx__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;
   --ink:#F7F7F6;--paper:#1B1B1B;--gray:#A8A8A4;--line:rgba(247,247,246,.18);--green:#FFB9DA}
 .cx__bg{position:absolute;inset:0;background:#1B1B1B;will-change:clip-path}
-.cx__bg{clip-path:circle(calc(min(var(--p) / .5, 1) * 130vmax) at var(--ox,50%) var(--oy,55%))}
+.cx__bg{clip-path:circle(0 at 50% 50%)}
 .cx__body{position:relative;z-index:1;width:100%;color:#F7F7F6}
 .cx .big{margin:20px 0 36px;min-height:2em;color:#F7F7F6}
 .cx .big .g,.cx .label.g{color:#FFB9DA}
@@ -153,6 +153,8 @@ html[data-theme="dark"] .sec-title .ghost{color:#1C1C1C}
 .cx[data-on="true"] .info3{transition-delay:1.6s}
 .cx[data-on="true"] .btns .btn:hover{transform:translateY(-3px)}
 @media (max-width:760px){.cx{height:220vh}.cx .info3{grid-template-columns:1fr;gap:16px;margin-top:28px}.cx .btns .btn{transform:translateX(-40vw) scale(.72)}}
+/* tablet e mobile: CTA fixo (sem o efeito de scroll, que é só do desktop) */
+@media (max-width:1024px){.cx{height:auto}.cx__stage{position:relative;height:auto;min-height:0;padding:88px 0}.cx__bg{clip-path:none!important}.cx .label,.cx .info3{opacity:1;transform:none}.cx .btns .btn{opacity:1;transform:none;transition:background .25s,color .25s}}
 @media (prefers-reduced-motion:reduce){.cx{height:auto}.cx__stage{position:relative;height:auto;min-height:100svh;padding:96px 0}.cx__bg{clip-path:none}.cx .label,.cx .info3,.cx .btns .btn{opacity:1;transform:none;transition:none}}
 
 /* post-it "to-do" um pouco mais baixo */
@@ -202,6 +204,7 @@ html[data-theme="dark"] .words .o{color:#4A4A47}
 
 /* bloco de informações do hero reorganizado: pílula → "agora" → funções em linha única com filete */
 .hero__intro{width:min(620px,48%)}
+@media (max-width:900px){.hero__intro{width:auto}}
 .hero__status{gap:12px;margin-bottom:18px}
 .hero__intro>.label{white-space:nowrap;font-size:11px;letter-spacing:.14em;margin:0;padding-top:16px;border-top:1px solid var(--line)}
 @media (max-width:900px){.hero__intro>.label{white-space:normal}}

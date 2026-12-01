@@ -27,7 +27,7 @@ export const pt = {
   'foot.based': 'Aracaju, SE',
   'foot.remote': 'Disponível remotamente',
   'foot.top': 'Voltar ao topo',
-  'foot.copy': '© 2026 Beatriz Vieira Ramos',
+  'foot.copy': '© 2027 Beatriz Vieira Ramos',
 
   // botão flutuante
   'fab.label': 'Entre em contato',
