@@ -317,10 +317,6 @@ export default function Home() {
           <a className="btn btn--outline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a>
           <a className="btn btn--outline" href={site.behance} target="_blank" rel="noopener">Behance <Arrow d="ne" /></a>
           <a className="btn btn--pink" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp <Arrow d="ne" /></a></div>
-        <div className="info3">
-          <div><span className="label">{t('common.email')}</span><a className="h4" href={`mailto:${site.email}`}>{site.email}</a></div>
-          <div><span className="label">{t('cta.phone')}</span><a className="h4" href={site.whatsapp} target="_blank" rel="noopener">{site.phone}</a></div>
-          <div><span className="label">{t('cta.studio')}</span><span className="h4">{t('cta.place')}<br />{t('cta.remote')}</span></div></div>
       </>)}</ContactStage>
     </main>
   );

@@ -222,3 +222,7 @@ html[data-theme="dark"] .words .o{color:#4A4A47}
 .cx .big{opacity:0;transition:opacity .3s}
 .cx[data-on="true"] .big{opacity:1}
 @media (prefers-reduced-motion:reduce){.cx .big{opacity:1}}
+
+/* contato: sem bloco de e-mail/telefone/estúdio; espaçamento menor entre título e botões */
+.cx .big{margin:12px 0 28px;min-height:1.05em}
+@media (max-width:900px){.cx .big{min-height:2.1em}}
