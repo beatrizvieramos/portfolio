@@ -254,7 +254,7 @@ export const pt = {
   'about.out.f8.name': 'jogos',
   'about.out.f8.files': 'terror_e_suspense.txt|Little Nightmares, Limbo, Sally Face e Little Misfortune.\nclassicos.txt|Donkey Kong e Bomberman.',
   'about.bubble': 'oi! eu sou a Beatriz, movida a café gelado e mangá ✦',
-  'about.type': 'Bora conversar?',
+  'about.type': 'Vamos conversar?',
   'about.typeHi': 'conversar',
   // v2.0: hero status + post-it, sumário e cabeçalhos de grupo em /projetos, seção Como eu trabalho
   'hero.status': 'Disponível remotamente · Aracaju, SE',
