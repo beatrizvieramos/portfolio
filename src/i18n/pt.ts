@@ -23,8 +23,8 @@ export const pt = {
   'foot.pages': 'Páginas',
   'foot.social': 'Social',
   'foot.contact': 'Contato',
-  'foot.studio': 'Estúdio',
-  'foot.based': 'Baseada em Aracaju, Brasil',
+  'foot.studio': 'Localização',
+  'foot.based': 'Aracaju, SE',
   'foot.remote': 'Disponível remotamente',
   'foot.top': 'Voltar ao topo',
   'foot.copy': '© 2026 Beatriz Vieira Ramos',
@@ -122,8 +122,8 @@ export const pt = {
   'cta.t2': 'juntos?',
   'cta.email': 'Enviar e-mail',
   'cta.phone': 'Telefone',
-  'cta.studio': 'Estúdio',
-  'cta.place': 'Aracaju, Sergipe, Brasil',
+  'cta.studio': 'Localização',
+  'cta.place': 'Aracaju, SE',
   'cta.remote': 'Disponível remotamente',
 
   // projetos
