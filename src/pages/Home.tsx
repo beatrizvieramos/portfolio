@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { projects, site } from '../data/projects';
 import { ProjectCard, FILTERS, groupOf } from '../components/ProjectCard';
 import { Band, SecTitle, Spark, asset, type Vars, Arrow } from '../components/ui';
+import { ContactStage, TypeOn } from '../components/ContactStage';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n, type Key } from '../i18n';
 
@@ -133,13 +134,19 @@ function Hero() {
           : (['center', 'left', 'right', 'down'] as Pose[]).map(p => <img key={p} src={asset(`img/avatar/${p}.jpg`)} className={pose === p ? 'on' : ''} alt="" />)}
       </div>
       <div className="name name--solid" aria-hidden="true"><Letters text="VIEIRA" /></div>
-      <div className="hero__sticker label"><span>{t('hero.sticker')}</span></div>
-      <Spark c="green" s={56} cls="spin hide-md" style={sp('7.5%', '56%')} /><Spark c="pink" s={44} cls="spin-r" style={sp('29%', '15%')} />
-      <Spark c="ink" s={28} cls="spin" style={sp('70%', '68%')} /><Spark c="pink" s={40} cls="spin-r" style={sp('74%', '44%')} /><Spark c="green" s={34} cls="spin hide-md" style={sp('20%', '64%')} />
+      <span className="hero__tool" aria-hidden="true" style={{ left: '8%', top: '58%', animationDelay: '0s' }}><img src={asset('img/tools/figma-color.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '27%', top: '66%', animationDelay: '-2s' }}><img src={asset('img/tools/notion.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '74%', top: '45%', animationDelay: '-4s' }}><img src={asset('img/tools/claude.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '90%', top: '52%', animationDelay: '-1s' }}><img src={asset('img/tools/adobecreativecloud.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '90%', top: '17%', animationDelay: '-3s' }}><img src={asset('img/tools/vscode.svg')} alt="" /></span>
+      <span className="hero__ptr hero__ptr--ink" aria-hidden="true" style={{ left: '5.5%', top: '45%', animationDelay: '0s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>UI Designer</b></span>
+      <span className="hero__ptr hero__ptr--pink" aria-hidden="true" style={{ left: '78%', top: '30%', animationDelay: '-2s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Webdesigner</b></span>
+      <span className="hero__ptr hero__ptr--green" aria-hidden="true" style={{ left: '15%', top: '64%', animationDelay: '-4s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Front-end</b></span>
+      <span className="hero__ptr hero__ptr--ink" aria-hidden="true" style={{ left: '85%', top: '40%', animationDelay: '-1s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Product Designer</b></span>
       <div className="hero__todo" aria-hidden="true"><b>{t('hero.todo.title')}</b>{(['hero.todo.1', 'hero.todo.2', 'hero.todo.3', 'hero.todo.4'] as Key[]).map(k => <span key={k}>✓ {t(k)}</span>)}</div>
       <div className="hero__intro">
         <div className="hero__status"><span className="pill-status"><i aria-hidden="true" />{t('hero.status')}</span><p className="now"><span className="label now__chip">{t('hero.now')}</span>{t('hero.nowRole')}</p></div>
-        <div className="label">↳  UI Designer · Product Designer · Webdesigner &amp; Front-end</div><p>{t('hero.intro')}</p></div>
+        <div className="label">↳  UI Designer · Product Designer · Webdesigner &amp; Front-end</div></div>
       <div className="hero__actions"><a className="btn btn--dark" href="#projetos">{t('hero.projects')} <Arrow d="down" /></a><a className="btn btn--outline" href={asset('curriculo-beatriz.pdf')} download>{t('hero.cv')}</a></div>
     </section>
   );
@@ -302,9 +309,9 @@ export default function Home() {
         <div className="exp-head label"><span>{t('exp.year')}</span><span>{t('exp.institution')}</span><span>{t('exp.course')}</span><span>{t('exp.place')}</span></div><ExpRows rows={studies} />
       </div></div>
 
-      <section className="cta" id="contato"><div className="wrap">
+      <ContactStage>{on => (<>
         <span className="label g">{t('cta.kicker')}</span>
-        <h2 className="big">{t('cta.t1')}<span className="g">{t('cta.t2')}</span></h2>
+        <TypeOn on={on} text={t('cta.t1') + t('cta.t2')} hi={t('cta.t2')} />
         <div className="btns">
           <a className="btn btn--dark" href={`mailto:${site.email}`}>{t('cta.email')} <Arrow d="ne" /></a>
           <a className="btn btn--outline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a>
@@ -314,7 +321,7 @@ export default function Home() {
           <div><span className="label">{t('common.email')}</span><a className="h4" href={`mailto:${site.email}`}>{site.email}</a></div>
           <div><span className="label">{t('cta.phone')}</span><a className="h4" href={site.whatsapp} target="_blank" rel="noopener">{site.phone}</a></div>
           <div><span className="label">{t('cta.studio')}</span><span className="h4">{t('cta.place')}<br />{t('cta.remote')}</span></div></div>
-      </div></section>
+      </>)}</ContactStage>
     </main>
   );
 }

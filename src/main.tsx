@@ -5,6 +5,9 @@ import App from './App';
 import { I18nProvider } from './i18n';
 import { ThemeProvider } from './theme';
 import './styles.css';
+import './plus.css';
+import { initSmoothScroll } from './smoothScroll';
+initSmoothScroll();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode><ThemeProvider><I18nProvider><BrowserRouter><App /></BrowserRouter></I18nProvider></ThemeProvider></StrictMode>,

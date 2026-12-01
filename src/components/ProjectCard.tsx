@@ -31,7 +31,7 @@ export function ProjectCard({ p, index = 0 }: { p: Project; index?: number }) {
       <div className="scene-wrap" style={{ position: 'relative' }}>
         <Scene p={p} /><span className="badge">{txt.cat}</span><span className="linkpill">{t('common.link')} <Arrow d="ne" /></span>
       </div>
-      <div className="card__info"><span className="card__title">{p.title}</span></div>
+      <div className="card__info"><span className="card__title">{p.title}</span><span className="card__arrow" aria-hidden="true"><Arrow d="ne" /></span></div>
       <div className="chips">{txt.tags.map(g => <span className="chip" key={g}>{g}</span>)}</div>
       <span className="skel" aria-hidden="true"><i className="skel__img" /><i className="skel__bar" /><i className="skel__bar skel__bar--s" /></span>
     </>

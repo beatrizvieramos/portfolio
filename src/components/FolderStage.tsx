@@ -11,6 +11,7 @@ const FOLDERS: FolderDef[] = [
   { n: 3, fill: 'var(--pink)', line: 'rgba(255,255,255,.85)', x: 77, y: 6, r: -4, star: 'ink', delay: .7 },
   { n: 4, fill: 'var(--dsurf)', line: 'rgba(255,255,255,.5)', x: 87, y: 28, r: 4, star: 'pink', delay: 1.9 },
   { n: 5, fill: 'var(--mist)', line: 'rgba(120,120,120,.7)', x: 77, y: 52, r: -4, star: 'green', delay: 3 },
+  { n: 8, fill: 'var(--dsurf)', line: 'rgba(255,255,255,.5)', x: 26, y: 70, r: -3, star: 'pink', delay: 1.6 },
   { n: 6, fill: 'var(--green-fill)', line: 'rgba(255,255,255,.7)', x: 87, y: 74, r: 4, star: 'pink', delay: 1.1 },
 ];
 

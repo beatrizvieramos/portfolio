@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { site } from '../data/projects';
 import { SecHead, Spark, Arrow, asset, type Vars } from '../components/ui';
+import { ContactStage, TypeOn } from '../components/ContactStage';
 import { FolderStage } from '../components/FolderStage';
 import { TypeWriter } from '../components/TypeWriter';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -69,7 +70,7 @@ export default function About() {
         </div></section>
 
         <section><SecHead label={t('about.how')} /><div className="skills reveal">
-          {tl('about.how.list').map((x, i) => <div className="skill" key={x}><Spark c="green" s={26} cls="blink" style={{ '--i': i } as Vars} /><span>{x}</span></div>)}
+          {tl('about.how.list').map((x, i) => <div className="skill" key={x}><Spark c="ink" s={26} cls="blink" style={{ '--i': i } as Vars} /><span>{x}</span></div>)}
         </div></section>
 
         <section><SecHead label={t('about.edu')} /><div className="cards cards--3 reveal">
@@ -84,30 +85,20 @@ export default function About() {
 
         <section className="fora"><SecHead label={t('about.out')} /><p className="fora__sub">{t('about.out.sub')}</p><FolderStage /></section>
 
-        <section><SecHead label={t('about.brand')} /><div className="brandrow">
-          <div className="stack">
-            <p className="h4">{t('about.brand.lead')}</p>
-            <p className="lead muted">{t('about.brand.text')}</p>
-            <div><span className="label muted">{t('about.brand.fields')}</span><div style={{ marginTop: 12 }}><Chips items={tl('about.brand.fields.list')} /></div></div>
-            <div><span className="label muted">{t('about.brand.tools')}</span><div style={{ marginTop: 12 }}><Chips items={['Illustrator', 'Photoshop', 'InDesign']} /></div></div>
-            <div><span className="label muted">{t('about.brand.palette')}</span><div className="swatches" style={{ marginTop: 12 }}>
-              {([['#296246', 'about.brand.green'], ['#FFBBD9', 'about.brand.pink'], ['#FAEFEC', 'about.brand.cream']] as [string, Key][]).map(([hex, n]) => <div className="swatch" key={hex}><i style={{ background: hex }} /><span className="label">{t(n)} · {hex}</span></div>)}</div></div>
-            <div><a className="btn btn--dark" href={site.behanceBrand} target="_blank" rel="noopener">{t('about.brand.btn')} <Arrow d="ne" /></a></div>
-          </div>
-          <div className="brandimgs reveal"><img src={asset('img/brand/logo-verde.jpg')} alt={t('about.brand.alt1')} loading="lazy" /><img src={asset('img/brand/logo-rosa.jpg')} alt={t('about.brand.alt2')} loading="lazy" /><img className="wide" src={asset('img/brand/padrao.jpg')} alt={t('about.brand.alt3')} loading="lazy" /></div>
-        </div></section>
-
         <section><SecHead label={t('about.profile')} /><div className="words reveal">
           {(() => { const w = tl('about.profile.words'); return <><b>{w[0]}</b><Spark c="pink" s={48} cls="spin" /><b className="o">{w[1]}</b><Spark c="green" s={48} cls="spin-r" /><b className="g">{w[2]}</b><Spark c="ink" s={48} cls="spin" /><b className="o">{w[3]}</b><Spark c="pink" s={48} cls="spin-r" /></>; })()}
         </div></section>
 
-        <section className="about-cta"><TypeWriter text={t('about.type')} hi={t('about.typeHi')} />
+      </div>
+
+      <ContactStage>{on => (<>
+          <TypeOn on={on} text={t('about.type')} hi={t('about.typeHi')} />
           <div className="btns">
             <a className="btn btn--pink" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp <Arrow d="ne" /></a>
             <a className="btn btn--light" href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a>
             <a className="btn btn--light" href={site.behance} target="_blank" rel="noopener">Behance <Arrow d="ne" /></a>
-            <a className="btn btn--light" href={`mailto:${site.email}`}>{t('common.email')} <Arrow d="ne" /></a></div></section>
-      </div>
+            <a className="btn btn--light" href={`mailto:${site.email}`}>{t('common.email')} <Arrow d="ne" /></a></div>
+        </>)}</ContactStage>
     </main>
   );
 }
