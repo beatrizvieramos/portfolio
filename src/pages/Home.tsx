@@ -27,7 +27,7 @@ const toolGroups: { name: Key; cls: string; tools: [string, React.ReactNode][] }
 ];
 
 // período/curso: texto fixo ou chave do dicionário (marcada com "@"); empresas, instituições e cidades não são traduzidas
-const jobs = [['2024 — @exp.now', 'Alfama Web', 'UI Designer & Front-end', 'Aracaju / SE'], ['2021 — 2024', 'Agência Acerte', 'Front-end & Web Designer', 'Aracaju / SE'], ['2015', 'Alfama Web', 'Front-end & Web Designer', 'Aracaju / SE']];
+const jobs = [['2024 — @exp.now', 'Alfama Web', 'Product/UI Designer & Front-end', 'Aracaju / SE'], ['2021 — 2024', 'Agência Acerte', 'Front-end & UI Designer', 'Aracaju / SE'], ['2016 — 2021', 'Freelancer', 'Web Designer & Front-end', 'Aracaju / SE'], ['2015', 'Alfama Web', 'Front-end & Web Designer', 'Aracaju / SE']];
 const studies = [['2011 — 2015', 'UNIT', '@study.design', 'Aracaju / SE'], ['@exp.inProgress', 'EBAC', '@study.ebacPost', '@exp.online'], ['2026', 'EBAC', '@study.ebacUx', '@exp.online'], ['2026', 'Samsung Ocean', '@study.samsung', '@exp.online'], ['2026', 'Clube de UI · DesignBoost', '@study.club', '@exp.online'], ['2026', 'TERA', '@study.tera', '@exp.online'], ['2023', 'Alura', '@study.alura', '@exp.online']];
 const ExpRows = ({ rows }: { rows: string[][] }) => {
   const { t } = useI18n();
