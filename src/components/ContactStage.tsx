@@ -16,7 +16,7 @@ export function ContactStage({ children }: { children: (on: boolean) => ReactNod
     if (!el) return;
     if (reduce()) { setOn(true); el.style.setProperty('--p', '1'); return; }
     const bg = el.querySelector<HTMLElement>('.cx__bg')!;
-    let raf = 0, state = false, mx = -1, my = -1;
+    let raf = 0, state = false, mx = -1, my = -1, target = 0, cur = 0, prev = 0;
     // a estrela da marca (4 pontas, lados côncavos) cresce a partir do cursor até cobrir a faixa inteira
     const star = (cx: number, cy: number, R: number) => {
       const pts: string[] = [];
@@ -26,8 +26,34 @@ export function ContactStage({ children }: { children: (on: boolean) => ReactNod
       }
       return 'polygon(' + pts.join(',') + ')';
     };
-    const update = () => {
+    // desenha o quadro atual a partir do progresso suavizado `cur`
+    const render = () => {
+      const g = Math.min(1, cur / 0.42);
+      if (g <= 0.0005) bg.style.clipPath = 'circle(0px at 50% 50%)';
+      else if (g >= 0.9995) bg.style.clipPath = 'none';
+      else {
+        const b = bg.getBoundingClientRect();
+        const x = (mx < 0 ? innerWidth / 2 : mx) - b.left;
+        const vt = Math.max(b.top, 0), inside = my >= vt + 24 && my <= innerHeight - 24; // cursor fora da faixa visível → meio dela
+        const y = (inside ? my : vt + (innerHeight - vt) / 2) - b.top;
+        const e = g * g * (3 - 2 * g) * 0.35 + g * 0.65; // leve suavização de início/fim
+        bg.style.clipPath = star(x, y, e * Math.hypot(innerWidth, innerHeight) * 1.8);
+      }
+      el.style.setProperty('--p', cur.toFixed(4));
+      const next = cur > 0.5;
+      if (next !== state) { state = next; setOn(next); }
+    };
+    // inércia: o progresso persegue o alvo do scroll (independe do ritmo da roda do mouse e do FPS)
+    const tick = (now: number) => {
       raf = 0;
+      const dt = Math.min(64, now - (prev || now)); prev = now;
+      cur += (target - cur) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(target - cur) < 0.0004) cur = target;
+      render();
+      if (cur !== target || mx >= 0 && cur > 0 && cur < 0.42) raf = requestAnimationFrame(tick); else prev = 0;
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const update = () => {
       const r = el.getBoundingClientRect();
       if (!matchMedia('(min-width:1025px)').matches) { // tablet/mobile: seção fixa; só o texto digita ao entrar na tela
         bg.style.clipPath = 'none';
@@ -36,28 +62,15 @@ export function ContactStage({ children }: { children: (on: boolean) => ReactNod
         return;
       }
       const run = r.height - innerHeight, lead = innerHeight * 0.75; // começa quando o topo da seção está a 75% da tela
-      const p = Math.min(1, Math.max(0, (lead - r.top) / (run + lead)));
-      el.style.setProperty('--p', p.toFixed(4));
-      const g = Math.min(1, p / 0.42);
-      if (g <= 0) bg.style.clipPath = 'circle(0px at 50% 50%)';
-      else if (g >= 1) bg.style.clipPath = 'none';
-      else {
-        const b = bg.getBoundingClientRect();
-        const x = (mx < 0 ? innerWidth / 2 : mx) - b.left;
-        const vt = Math.max(b.top, 0), inside = my >= vt + 24 && my <= innerHeight - 24; // cursor fora da faixa visível → meio dela
-        const y = (inside ? my : vt + (innerHeight - vt) / 2) - b.top;
-        bg.style.clipPath = star(x, y, g * Math.hypot(innerWidth, innerHeight) * 1.8);
-      }
-      const next = p > 0.5;
-      if (next !== state) { state = next; setOn(next); }
+      target = Math.min(1, Math.max(0, (lead - r.top) / (run + lead)));
+      req();
     };
-    const req = () => { if (!raf) raf = requestAnimationFrame(update); };
-    const move = (e: MouseEvent) => { mx = e.clientX; my = e.clientY; req(); };
+    const move = (e: MouseEvent) => { mx = e.clientX; my = e.clientY; if (cur > 0 && cur < 0.42) req(); };
     update();
-    addEventListener('scroll', req, { passive: true });
-    addEventListener('resize', req);
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
     addEventListener('mousemove', move, { passive: true });
-    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', req); removeEventListener('resize', req); removeEventListener('mousemove', move); };
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', update); removeEventListener('resize', update); removeEventListener('mousemove', move); };
   }, []);
 
   return (

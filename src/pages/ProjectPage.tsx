@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
-import { projects } from '../data/projects';
+import { projects, site } from '../data/projects';
+import { ContactStage, TypeOn } from '../components/ContactStage';
 import { hasPage } from '../components/ProjectCard';
 import { useI18n, useProjectText } from '../i18n';
 import { Scene, asset, Arrow } from '../components/ui';
@@ -54,6 +55,14 @@ export default function ProjectPage() {
           ? <a className="btn btn--dark" href={next.live} target="_blank" rel="noopener">{t('case.next', { title: next.title })} <Arrow d="right" /></a>
           : <Link className="btn btn--dark" to={`/projetos/${next.slug}`}>{t('case.next', { title: next.title })} <Arrow d="right" /></Link>}
       </section>
+      <ContactStage>{on => (<>
+          <TypeOn on={on} text={t('about.type')} hi={t('about.typeHi')} />
+          <div className="btns">
+            <a className="btn btn--pink" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp <Arrow d="ne" /></a>
+            <a className="btn btn--light" href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a>
+            <a className="btn btn--light" href={site.behance} target="_blank" rel="noopener">Behance <Arrow d="ne" /></a>
+            <a className="btn btn--light" href={`mailto:${site.email}`}>{t('common.email')} <Arrow d="ne" /></a></div>
+        </>)}</ContactStage>
     </main>
   );
 }
