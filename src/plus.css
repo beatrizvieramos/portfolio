@@ -226,3 +226,6 @@ html[data-theme="dark"] .words .o{color:#4A4A47}
 /* contato: sem bloco de e-mail/telefone/estúdio; espaçamento menor entre título e botões */
 .cx .big{margin:12px 0 28px;min-height:1.05em}
 @media (max-width:900px){.cx .big{min-height:2.1em}}
+
+/* CTAs de contato: grade sutil sobre o fundo escuro (diferencia do rodapé, que é liso) */
+.cx__bg{background-color:#1B1B1B;background-image:linear-gradient(rgba(247,247,246,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(247,247,246,.055) 1px,transparent 1px);background-size:calc(100% / 16) 96px}
