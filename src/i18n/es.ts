@@ -239,7 +239,7 @@ export const es: Partial<Dict> = {
   'about.out.f7.name': 'libros',
   'about.out.f7.files': 'leeme.txt|Amo leer, lectora voraz.\ngeneros.txt|Thrillers psicológicos y criminales, literatura brasileña y mangas.',
   'about.out.f8.name': 'juegos',
-  'about.out.f8.files': 'terror_y_suspenso.txt|Little Nightmares, Limbo, Sally Face y Little Misfortune.\nclasicos.txt|Donkey Kong y Bomberman.\nrediseno_genshin.txt|Rediseño conceptual del sitio de Genshin Impact: un estudio independiente, sin vínculo oficial con HoYoverse.',
+  'about.out.f8.files': 'terror_y_suspenso.txt|Little Nightmares, Limbo, Sally Face y Little Misfortune.\nclasicos.txt|Donkey Kong y Bomberman.\nrpg_de_accion_en_mundo_abierto.txt|Genshin Impact.',
   'about.bubble': '¡hola! soy Beatriz, movida por café helado y manga ✦',
   'about.type': '¿Hablamos?',
   'about.typeHi': 'Hablamos',
