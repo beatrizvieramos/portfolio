@@ -252,7 +252,7 @@ export const pt = {
   'about.out.f7.name': 'livros',
   'about.out.f7.files': 'leia_me.txt|Amo ler, leitora voraz.\ngeneros.txt|Thrillers psicológicos e criminais, literatura brasileira e mangás.',
   'about.out.f8.name': 'jogos',
-  'about.out.f8.files': 'terror_e_suspense.txt|Little Nightmares, Limbo, Sally Face e Little Misfortune.\nclassicos.txt|Donkey Kong e Bomberman.',
+  'about.out.f8.files': 'terror_e_suspense.txt|Little Nightmares, Limbo, Sally Face e Little Misfortune.\nclassicos.txt|Donkey Kong e Bomberman.\nredesign_genshin.txt|Redesign conceitual do site do Genshin Impact: um estudo independente, sem vínculo oficial com a HoYoverse.',
   'about.bubble': 'oi! eu sou a Beatriz, movida a café gelado e mangá ✦',
   'about.type': 'Vamos conversar?',
   'about.typeHi': 'conversar',

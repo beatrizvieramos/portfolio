@@ -239,7 +239,7 @@ export const en: Partial<Dict> = {
   'about.out.f7.name': 'books',
   'about.out.f7.files': 'read_me.txt|I love reading, a voracious reader.\ngenres.txt|Psychological and crime thrillers, Brazilian literature and manga.',
   'about.out.f8.name': 'games',
-  'about.out.f8.files': 'horror_and_suspense.txt|Little Nightmares, Limbo, Sally Face and Little Misfortune.\nclassics.txt|Donkey Kong and Bomberman.',
+  'about.out.f8.files': 'horror_and_suspense.txt|Little Nightmares, Limbo, Sally Face and Little Misfortune.\nclassics.txt|Donkey Kong and Bomberman.\ngenshin_redesign.txt|Concept redesign of the Genshin Impact website: an independent study, not affiliated with HoYoverse.',
   'about.bubble': 'hi! I’m Beatriz, powered by iced coffee and manga ✦',
   'about.type': 'Let\'s talk?',
   'about.typeHi': 'talk',
