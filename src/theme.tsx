@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 export type Theme = 'light' | 'dark';
 export const THEME_KEY = 'biatriz-theme';
-const META: Record<Theme, string> = { light: '#CDB8F0', dark: '#0A0909' };
+const META: Record<Theme, string> = { light: '#FFFFFF', dark: '#0E0A10' };
 
 const isTheme = (v: unknown): v is Theme => v === 'light' || v === 'dark';
 

@@ -6,10 +6,10 @@
    Para descartar: apague este arquivo, o import em main.tsx, public/assets/img/doll e reverta Home/Layout/index.html.
    ====================================================================== */
 html:not([data-theme="dark"]){
-  --ink:#0E0A10; --ink-soft:#1B1220; --paper:#F8F5FB; --mist:#EBE2F8; --gray:#6B3A5A; --line:rgba(74,29,54,.14); --line-dark:#33202F;
+  --ink:#0E0A10; --ink-soft:#1B1220; --paper:#FFFFFF; --mist:#F4EFFA; --gray:#6B3A5A; --line:rgba(74,29,54,.14); --line-dark:#33202F;
   --pink:#CDB8F0; --pink-soft:#EBE2F8; --green:#2344E8; --green-fill:#2344E8;
-  --card:#FFFFFF; --dsurf:#0E0A10; --nav-bg:rgba(248,245,251,.85); --ghost:#EBE2F8; --dghost:#1B1220;
-  --cursor-stroke:#2344E8; --focus:#0E0A10; --skel-a:#EBE2F8; --skel-b:#F8F5FB;
+  --card:#FFFFFF; --dsurf:#0E0A10; --nav-bg:rgba(255,255,255,.88); --ghost:#EBE2F8; --dghost:#1B1220;
+  --cursor-stroke:#2344E8; --focus:#0E0A10; --skel-a:#F1ECF8; --skel-b:#FFFFFF;
   --sh-nav:0 8px 28px rgba(74,29,54,.10); --sh-fab:0 8px 24px rgba(74,29,54,.16); --sh-pop:0 20px 40px rgba(74,29,54,.14);
   --pulse:rgba(35,68,232,.35); --pulse0:rgba(35,68,232,0);
 }
@@ -114,3 +114,36 @@ html[data-theme="dark"] .fwin__ava img{filter:none}
 .name--outline .ch:hover{color:var(--blossom)}                              /* letras do hero ao passar o mouse */
 .btn--dark:focus-visible,.btn--light:focus-visible{outline-color:var(--blossom)}
 .star-cursor.big svg path{fill:var(--blossom)!important}                    /* estrela do cursor (+ estrelas do rodapé via gradiente) */
+
+/* ======================================================================
+   MODO ESCURO (só aparece quando a pessoa ativa o botão de tema; o padrão é BRANCO)
+   Uma única família de tons ameixa-tinta no lugar dos cinzas neutros antigos.
+   base #0E0A10 · card #1A1220 · elevado #241A2C · borda #33263C · texto #F8F5FB / #C3B4DD
+   ====================================================================== */
+html[data-theme="dark"]{
+  --ink:#F8F5FB; --ink-soft:#241A2C; --paper:#0E0A10; --mist:#150F19; --gray:#C3B4DD;
+  --line:rgba(248,245,251,.13); --line-dark:#33263C; --card:#1A1220; --dsurf:#1A1220;
+  --pink-soft:#1A1220; --ghost:#150F19; --dghost:#241A2C; --nav-bg:rgba(14,10,16,.86);
+  --skel-a:#1A1220; --skel-b:#241A2C; --lang-bg:rgba(248,245,251,.07);
+}
+html[data-theme="dark"] :is(.band,.b--statement,.dark-card,.footer,.focus--ink,.pcard--4,.about-cta){background:#1A1220;border:1px solid #33263C;--ink:#F8F5FB;--paper:#0E0A10;--gray:#C3B4DD;--line:rgba(248,245,251,.14)}
+html[data-theme="dark"] .band{border-left:0;border-right:0}
+html[data-theme="dark"] :is(.tile-cta,.focus--pink,.focus--soft,.group--pink,.b--list--pink,.acard--pink,.pcard--2,.b--stat[style*="--pink"],.hero__todo,.group,.b--list){
+  --ink:#F8F5FB;--paper:#0E0A10;--gray:#C3B4DD;--line:rgba(248,245,251,.13);--green:#CDB8F0;
+  color:#F8F5FB;background:#1A1220!important;border:1px solid #33263C}
+html[data-theme="dark"] .hero__todo{box-shadow:0 10px 22px rgba(0,0,0,.55)}
+html[data-theme="dark"] :is(.pcard--2 .pcard__d,.group .label,.pcard--4 .pcard__d){color:#C3B4DD}
+html[data-theme="dark"] .card .badge{background:#241A2C;color:#F8F5FB;border-color:rgba(248,245,251,.16)}
+html[data-theme="dark"] .cx__bg{background-color:#1A1220}
+html[data-theme="dark"] .sec-title .ghost{color:rgba(248,245,251,.07)}
+html[data-theme="dark"] .dark-card .sec-title .ghost{color:rgba(248,245,251,.08)}
+html[data-theme="dark"] .words .o{color:#6B5A7C}
+html[data-theme="dark"] :is(.tdot,.pdot)::before{background:#4A3A55}
+html[data-theme="dark"] body::before{background-image:linear-gradient(rgba(248,245,251,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(248,245,251,.5) 1px,transparent 1px)}
+html[data-theme="dark"] .btn--pink:hover,html[data-theme="dark"] .schip[aria-pressed=true]{background:#F8F5FB;border-color:#F8F5FB;color:#0E0A10}
+html[data-theme="dark"] .bubble{background:#F8F5FB;color:#0E0A10;border-color:#F8F5FB}
+html[data-theme="dark"] .bubble::after{border-color:#F8F5FB}
+html[data-theme="dark"] .fwin__ava{border-color:#F8F5FB}
+/* blocos escuros no tema claro: tinta ameixa, não cinza */
+html:not([data-theme="dark"]) :is(.band,.b--statement,.dark-card,.footer,.about-cta,.focus--ink){background:#0E0A10}
+html:not([data-theme="dark"]) .cx__bg{background-color:#0E0A10}
