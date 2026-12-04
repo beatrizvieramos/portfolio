@@ -167,7 +167,7 @@ export function DollTurn() {
     }
     const move = (e: MouseEvent) => {
       const r = host.getBoundingClientRect();
-      const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const x = 1 - Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); // espelhado: mouse à direita → ela olha para a direita
       tgt.v = x < 0.5 ? (x / 0.5) * TURN_CENTER : TURN_CENTER + ((x - 0.5) / 0.5) * (TURN_FRAMES - 1 - TURN_CENTER);
     };
     const leave = () => { tgt.v = TURN_CENTER; };
