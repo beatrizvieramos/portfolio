@@ -21,7 +21,7 @@ export function Spark({ c, s = 28, cls = '', style }: { c: string; s?: number; c
 export function GradStar({ id }: { id: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#CDB8F0" /><stop offset="1" stopColor="#2344E8" /></linearGradient></defs>
+      <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F4A6C8" /><stop offset="1" stopColor="#2344E8" /></linearGradient></defs>
       <path d={STAR_PATH} fill={`url(#${id})`} />
     </svg>
   );

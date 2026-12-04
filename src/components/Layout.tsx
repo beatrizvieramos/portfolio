@@ -160,7 +160,7 @@ function StarCursor() {
   }, []);
   return (
     <div ref={el} className="star-cursor" aria-hidden="true">
-      <svg viewBox="0 0 32 32"><path d={CURSOR_STAR} fill="#CDB8F0" stroke="var(--cursor-stroke)" strokeWidth="2" strokeLinejoin="round" /></svg>
+      <svg viewBox="0 0 32 32"><path d={CURSOR_STAR} fill="#F4A6C8" stroke="var(--cursor-stroke)" strokeWidth="2" strokeLinejoin="round" /></svg>
     </div>
   );
 }
