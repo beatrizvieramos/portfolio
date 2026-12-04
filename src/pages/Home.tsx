@@ -2,13 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { projects, site } from '../data/projects';
 import { ProjectCard, FILTERS, groupOf } from '../components/ProjectCard';
-import { Band, SecTitle, Spark, asset, type Vars, Arrow } from '../components/ui';
+import { Band, SecTitle, Spark, asset, type Vars, Arrow, DollTurn } from '../components/ui';
 import { ContactStage, TypeOn } from '../components/ContactStage';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n, type Key } from '../i18n';
 
 const FEATURED = 7;
-type Pose = 'center' | 'left' | 'right' | 'down';
 
 const services: [string, string, Key][] = [
   ['01', 'Product Design & UX', 'svc.1.d'],
@@ -77,72 +76,24 @@ const Letters = ({ text }: { text: string }) => <>{[...text].map((c, i) => <span
 
 const sp = (left: string, top: string): Vars => ({ left, top });
 
-const canScrub = typeof matchMedia !== 'undefined' && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DOLL_FRAMES = 64;
-const dollSrc = (i: number) => asset(`img/doll-seq/f${String(i).padStart(3, '0')}.jpg`);
-
 function Hero() {
   const { t } = useI18n();
-  const [pose, setPose] = useState<Pose>('center');
-  const [scrub, setScrub] = useState(canScrub);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const target = useRef(0.5);
-  const cur = useRef(0.5);
-
-  // boneca: sequência de quadros pré-carregados; a posição do mouse escolhe o quadro (esquerda → direita)
-  useEffect(() => {
-    const cv = canvas.current;
-    if (!scrub || !cv) return;
-    const ctx = cv.getContext('2d');
-    const imgs: HTMLImageElement[] = [];
-    let loaded = 0, last = -1, raf = 0, dead = false;
-    const draw = (i: number) => {
-      const im = imgs[i];
-      if (ctx && im && im.complete && im.naturalWidth) { ctx.drawImage(im, 0, 0, cv.width, cv.height); last = i; }
-    };
-    for (let i = 0; i < DOLL_FRAMES; i++) {
-      const im = new Image();
-      im.onload = () => { loaded++; if (i === Math.round((DOLL_FRAMES - 1) / 2) && last < 0) draw(i); };
-      im.onerror = () => { if (!dead && loaded === 0 && i === 0) setScrub(false); };
-      im.src = dollSrc(i);
-      imgs.push(im);
-    }
-    const tick = () => {
-      cur.current += (target.current - cur.current) * 0.22;
-      const i = Math.round(cur.current * (DOLL_FRAMES - 1));
-      if (i !== last) draw(i);
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => { dead = true; cancelAnimationFrame(raf); };
-  }, [scrub]);
-
-  const onMove = (e: React.MouseEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-    if (scrub) target.current = Math.min(1, Math.max(0, 0.5 + dx * 1.5));
-    else setPose(dy > 0.22 ? 'down' : dx < -0.14 ? 'left' : dx > 0.14 ? 'right' : 'center');
-  };
-  const onLeave = () => { target.current = 0.5; setPose('center'); };
   return (
-    <section className="hero" aria-label={t('hero.aria')} onMouseMove={onMove} onMouseLeave={onLeave}>
+    <section className="hero" aria-label={t('hero.aria')}>
       <h1 className="sr">{t('hero.h1')}</h1>
       <div className="name name--outline" aria-hidden="true"><Letters text="BEATRIZ" /></div>
-      <div className="hero__arch" aria-hidden="true">
-        {scrub
-          ? <canvas ref={canvas} width={660} height={900} />
-          : (['center', 'left', 'right', 'down'] as Pose[]).map(p => <img key={p} src={asset(`img/avatar/${p}.jpg`)} className={pose === p ? 'on' : ''} alt="" />)}
-      </div>
       <div className="name name--solid" aria-hidden="true"><Letters text="VIEIRA" /></div>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '8%', top: '58%', animationDelay: '0s' }}><img src={asset('img/tools/figma-color.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '27%', top: '66%', animationDelay: '-2s' }}><img src={asset('img/tools/notion.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '74%', top: '45%', animationDelay: '-4s' }}><img src={asset('img/tools/claude.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '90%', top: '52%', animationDelay: '-1s' }}><img src={asset('img/tools/adobecreativecloud.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '90%', top: '17%', animationDelay: '-3s' }}><img src={asset('img/tools/vscode.svg')} alt="" /></span>
-      <span className="hero__ptr hero__ptr--ink" aria-hidden="true" style={{ left: '5.5%', top: '45%', animationDelay: '0s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>UI Designer</b></span>
-      <span className="hero__ptr hero__ptr--pink" aria-hidden="true" style={{ left: '78%', top: '30%', animationDelay: '-2s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Webdesigner</b></span>
-      <span className="hero__ptr hero__ptr--green" aria-hidden="true" style={{ left: '15%', top: '64%', animationDelay: '-4s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Front-end</b></span>
-      <span className="hero__ptr hero__ptr--ink" aria-hidden="true" style={{ left: '85%', top: '40%', animationDelay: '-1s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Product Designer</b></span>
+      <div className="hero__arch" aria-hidden="true">
+        <DollTurn />
+      </div>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '4%', top: '56%', animationDelay: '0s' }}><img src={asset('img/tools/figma-color.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '11%', top: '56%', animationDelay: '-2s' }}><img src={asset('img/tools/notion.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '92%', top: '31%', animationDelay: '-4s' }}><img src={asset('img/tools/claude.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '92%', top: '46%', animationDelay: '-1s' }}><img src={asset('img/tools/adobecreativecloud.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '92%', top: '16%', animationDelay: '-3s' }}><img src={asset('img/tools/vscode.svg')} alt="" /></span>
+      <span className="hero__ptr hero__ptr--ink" aria-hidden="true" style={{ left: '4%', top: '47%', animationDelay: '0s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>UI Designer</b></span>
+      <span className="hero__ptr hero__ptr--pink" aria-hidden="true" style={{ left: '80%', top: '23%', animationDelay: '-2s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Webdesigner</b></span>
+      <span className="hero__ptr hero__ptr--green" aria-hidden="true" style={{ left: '12%', top: '47%', animationDelay: '-4s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Front-end</b></span>
       <div className="hero__todo" aria-hidden="true"><b>{t('hero.todo.title')}</b>{(['hero.todo.1', 'hero.todo.2', 'hero.todo.3', 'hero.todo.4'] as Key[]).map(k => <span key={k}>✓ {t(k)}</span>)}</div>
       <div className="hero__intro">
         <div className="hero__status"><span className="pill-status"><i aria-hidden="true" />{t('hero.status')}</span><p className="now"><span className="label now__chip">{t('hero.now')}</span>{t('hero.nowRole')}</p></div>

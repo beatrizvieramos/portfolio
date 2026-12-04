@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { site } from '../data/projects';
-import { GradStar, asset, Arrow } from './ui';
+import { GradStar, asset, Arrow, Logo } from './ui';
 import { LangSwitch } from './LangSwitch';
 import { useI18n } from '../i18n';
 import { useTheme } from '../theme';
@@ -35,7 +35,7 @@ function Nav() {
   const cur = (k: string) => (active === k ? { 'aria-current': 'true' as const } : {});
   return (
     <header className={`nav${open ? ' open' : ''}`} id="top">
-      <Link className="nav__logo" to="/" aria-label={t('nav.home')} onClick={close}><img src={asset(theme === 'dark' ? 'img/logo/biatriz-rosa.svg' : 'img/logo/biatriz-verde.svg')} alt="Beatriz Vieira" width={139} height={34} /></Link>
+      <Link className="nav__logo" to="/" aria-label={t('nav.home')} onClick={close}><Logo /></Link>
       <nav className="nav__links" aria-label={t('nav.aria')}>
         <Link to="/projetos" onClick={close} {...cur('projetos')}>{t('nav.projects')}</Link>
         <Link to={to('servicos')} onClick={close} {...cur('servicos')}>{t('nav.services')}</Link>
@@ -63,8 +63,8 @@ function Footer() {
       <i className="fstar spin" style={{ right: '-2%', top: '42%', width: 'min(420px,32vw)' }}><GradStar id="g1" /></i>
       <i className="fstar spin-r" style={{ left: '42%', top: '-6%', width: 120 }}><GradStar id="g2" /></i>
       <div className="footer__top">
-        <Link className="footer__logo" to="/" aria-label="biatriz"><img src={asset('img/logo/biatriz-rosa.svg')} alt="biatriz" width={240} height={59} /></Link>
-        <LangSwitch variant="dark" className="footer__lang" />
+        <Link className="footer__logo" to="/" aria-label="biatriz"><Logo cls="wm--foot" /></Link>
+                <LangSwitch variant="dark" className="footer__lang" />
       </div>
       <div className="fgrid">
         <div><span className="label">{t('foot.pages')}</span>
@@ -160,7 +160,7 @@ function StarCursor() {
   }, []);
   return (
     <div ref={el} className="star-cursor" aria-hidden="true">
-      <svg viewBox="0 0 32 32"><path d={CURSOR_STAR} fill="#FFB9DA" stroke="var(--cursor-stroke)" strokeWidth="2" strokeLinejoin="round" /></svg>
+      <svg viewBox="0 0 32 32"><path d={CURSOR_STAR} fill="#CDB8F0" stroke="var(--cursor-stroke)" strokeWidth="2" strokeLinejoin="round" /></svg>
     </div>
   );
 }
@@ -217,7 +217,7 @@ function Dock() {
   return (
     <div className={`dock${hide ? ' is-hidden' : ''}`}>
       <a className="fab" href={wa} target="_blank" rel="noopener noreferrer" aria-label={t('fab.aria')} tabIndex={hide ? -1 : 0}>
-        <svg className="fab__star" viewBox="0 0 32 32" aria-hidden="true"><path d={CURSOR_STAR} fill="#2B6349" /></svg>
+        <svg className="fab__star" viewBox="0 0 32 32" aria-hidden="true"><path d={CURSOR_STAR} fill="#2344E8" /></svg>
         <span className="fab__label">{t('fab.label')}</span>
       </a>
       <ThemeToggle hidden={hide} />

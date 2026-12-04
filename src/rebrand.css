@@ -1,0 +1,108 @@
+/* ======================================================================
+   REBRAND "BIATRIZ — ASSINADO POR MIM" — TESTE (branch teste-rebrand-biatriz)
+   Só identidade: cores (ameixa/ink + lilás + cianotipo), tipografia (Lexend + Hanken Grotesk)
+   e a bonequinha no hero. Estrutura e conteúdo intactos.
+   Fonte da marca: skills/biatriz-brand-studio/brands/biatriz/brand.json
+   Para descartar: apague este arquivo, o import em main.tsx, public/assets/img/doll e reverta Home/Layout/index.html.
+   ====================================================================== */
+html:not([data-theme="dark"]){
+  --ink:#0E0A10; --ink-soft:#1B1220; --paper:#F8F5FB; --mist:#EBE2F8; --gray:#6B3A5A; --line:rgba(74,29,54,.14); --line-dark:#33202F;
+  --pink:#CDB8F0; --pink-soft:#EBE2F8; --green:#2344E8; --green-fill:#2344E8;
+  --card:#FFFFFF; --dsurf:#0E0A10; --nav-bg:rgba(248,245,251,.85); --ghost:#EBE2F8; --dghost:#1B1220;
+  --cursor-stroke:#2344E8; --focus:#0E0A10; --skel-a:#EBE2F8; --skel-b:#F8F5FB;
+  --sh-nav:0 8px 28px rgba(74,29,54,.10); --sh-fab:0 8px 24px rgba(74,29,54,.16); --sh-pop:0 20px 40px rgba(74,29,54,.14);
+  --pulse:rgba(35,68,232,.35); --pulse0:rgba(35,68,232,0);
+}
+html[data-theme="dark"]{
+  --ink:#F8F5FB; --ink-soft:#2A1E30; --paper:#0E0A10; --mist:#1A1220; --gray:#C3B4DD; --line:rgba(248,245,251,.12); --line-dark:#3A2A40;
+  --pink:#CDB8F0; --pink-soft:#1E1426; --green:#CDB8F0; --card:#181019; --dsurf:#15101A; --nav-bg:rgba(14,10,16,.82);
+  --ghost:#171019; --dghost:#241A2A; --cursor-stroke:#CDB8F0; --focus:#F8F5FB; --skel-a:#1A1220; --skel-b:#241A2A;
+  --pulse:rgba(205,184,240,.35); --pulse0:rgba(205,184,240,0);
+}
+:root{
+  --font:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Lexend','Hanken Grotesk',system-ui,sans-serif;
+  --brand:'Lexend','Hanken Grotesk',system-ui,sans-serif;
+  --mono:'DM Mono',ui-monospace,monospace;
+}
+body{font-family:var(--font)}
+
+/* tipografia: Lexend Bold nos títulos, DM Mono nos rótulos */
+.h1,.h2,.h3,.h4,h1,h2,h3,.card__title,.words b,.hero .name,.fname,.sec-title .ghost{font-family:var(--display)}
+.h1{font-weight:700;letter-spacing:-.04em;line-height:.95}
+.h2{font-weight:700;letter-spacing:-.03em}
+.h3,.h4,.card__title{font-weight:600;letter-spacing:-.02em}
+.hero .name,.fname,.words b,.sec-title .ghost{font-weight:700;letter-spacing:-.05em}
+.fname{font-style:normal}
+.label{font-family:var(--mono);font-weight:500;letter-spacing:.08em}
+
+/* wordmark "Biatriz" (Lexend Bold, b normal) no lugar do logo em imagem */
+.nav__logo{width:auto;height:auto;border-radius:0;overflow:visible;display:flex;align-items:center}
+.wm{font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.wm--xl{font-size:clamp(56px,7vw,104px);color:#F8F5FB}
+
+/* bonequinha no arco do hero (4 expressões seguem o mouse) */
+.hero__arch{background:var(--pink)}
+.hero__arch img{object-fit:contain;mix-blend-mode:normal;padding:8% 4% 0}
+
+/* acentos que estavam em rosa/verde */
+::selection{background:var(--pink);color:#0E0A10}
+.focus--green,.b--stat[style*="--green-fill"]{background:#0E0A10!important;color:#F8F5FB!important}
+.hero__ptr--pink svg{fill:#CDB8F0;stroke:#0E0A10}
+.hero__ptr--pink b{background:#CDB8F0;color:#0E0A10;border-color:transparent}
+.hero__ptr--green svg{fill:#2344E8}
+.hero__ptr--green b{background:#2344E8;border-color:transparent;color:#F8F5FB}
+html[data-theme="dark"] .hero__ptr--pink b{background:#CDB8F0;color:#0E0A10}
+html[data-theme="dark"] .hero__ptr--pink svg{fill:#CDB8F0;stroke:#0E0A10}
+html[data-theme="dark"] .hero__ptr--green b{background:#2344E8;color:#F8F5FB}
+html[data-theme="dark"] .hero__ptr--green svg{fill:#CDB8F0;stroke:#0E0A10}
+.btn--dark:hover,.btn--light:hover{background:var(--pink);color:#0E0A10}
+.btn--pink{background:var(--pink);color:#0E0A10}
+.btn--pink:hover{background:#2344E8;color:#F8F5FB}
+.focus--green .num{color:var(--pink)}
+
+/* blocos escuros no tema claro: texto secundário em lilás claro (ameixa média sobre preto reprova: 2,22:1) */
+:is(.footer,.band,.b--statement,.dark-card,.focus--ink,.focus--green,.pcard--4,.about-cta,.hero__sticker){--gray:#C3B4DD}
+
+/* ===== logo "biatriz" (minúsculo + duas estrelinhas) ===== */
+.wm{position:relative;display:inline-block;text-transform:none;font-size:34px;letter-spacing:-.045em;white-space:nowrap}
+.wm__t{display:inline-block}
+.wm__i{position:relative;display:inline-block}
+.wm__i svg{position:absolute;left:50%;top:-.075em;width:.3em;translate:-50% 0;fill:currentColor;pointer-events:none}
+.wm__i--b svg{width:.25em}
+.nav__logo .wm{font-size:30px;color:var(--ink)}
+.wm--xl{font-size:min(23.5vw,380px);line-height:.8;color:#F8F5FB;letter-spacing:-.06em;}
+.wm--foot{font-size:44px;color:#F8F5FB}
+.name--logo{left:50%!important;top:47%!important;z-index:3;transform:translateX(-50%);animation:rise 1s .1s cubic-bezier(.2,.7,.2,1) both}
+.wm--hero{font-size:clamp(110px,17vw,280px);line-height:.8;letter-spacing:-.065em;color:var(--ink);-webkit-text-stroke:0}
+.hero .name--logo{font-size:inherit;-webkit-text-stroke:0;color:var(--ink)}
+@media (max-width:760px){.hero .name--logo{position:static!important;transform:none;left:auto!important;top:auto!important;text-align:center}.wm--hero{font-size:34vw}}
+
+/* ===== boneca animada ===== */
+.hero__arch img,.arch2 img{mix-blend-mode:normal}
+.doll{position:absolute;inset:0;--dx:0;--dy:0}
+.doll__in{position:absolute;inset:0;transform-origin:50% 100%;
+  transform:translate(calc(var(--dx)*3%),calc(var(--dy)*1.5%)) rotate(calc(var(--dx)*3deg)) scale(1.04);
+  animation:dollBreath 4.6s ease-in-out infinite}
+.doll__in img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;padding:10% 4% 0;opacity:0;transition:opacity .12s linear;user-select:none}
+.doll__in img.on{opacity:1}
+@keyframes dollBreath{0%,100%{translate:0 0;scale:1}50%{translate:0 -1.4%;scale:1.015 .99}}
+@media (prefers-reduced-motion:reduce){.doll__in{animation:none}}
+.arch2 .doll__in{transform-origin:50% 100%}
+
+/* ===== página Sobre: versões da boneca ===== */
+.exprs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.expr{position:relative;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--pink);display:flex;align-items:flex-end;justify-content:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.expr:nth-child(2){background:var(--ink)}.expr:nth-child(3){background:var(--mist)}.expr:nth-child(4){background:#2344E8}
+.expr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;padding:12% 6% 0}
+.expr:hover{transform:translateY(-10px) rotate(-2deg)}.expr:nth-child(even):hover{transform:translateY(-10px) rotate(2deg)}
+.expr b{position:relative;z-index:2;margin-bottom:14px;padding:6px 12px;border-radius:999px;background:var(--paper);color:var(--ink);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:760px){.exprs{grid-template-columns:repeat(2,1fr)}}
+
+/* círculo da pasta: a bonequinha no lugar do avatar */
+.fwin__ava{background:var(--pink)}
+.fwin__ava img{object-fit:contain;object-position:50% 100%;mix-blend-mode:normal;filter:none!important;padding:8% 6% 0}
+html[data-theme="dark"] .fwin__ava img{filter:none}
+
+/* boneca em vídeo no hero: o canvas preenche o arco; fundo vem do quadro */
+.hero__arch canvas.doll-turn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent}

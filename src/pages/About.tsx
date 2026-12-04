@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { site } from '../data/projects';
-import { SecHead, Spark, Arrow, asset, type Vars } from '../components/ui';
+import { SecHead, Spark, Arrow, asset, Doll, DOLL_POSES, type Vars } from '../components/ui';
 import { ContactStage, TypeOn } from '../components/ContactStage';
 import { FolderStage } from '../components/FolderStage';
 import { TypeWriter } from '../components/TypeWriter';
@@ -37,7 +37,7 @@ export default function About() {
         <div className="collage-wrap"><div className="collage" aria-hidden="true">
           <div className="blob" />
           <div className="polaroid"><img src={asset('img/me/foto.jpg')} alt="" /><b>biatriz ✦</b></div>
-          <div className="arch2"><img src={asset('img/avatar/center.jpg')} alt="" /></div>
+          <div className="arch2"><Doll track="parent" /></div>
           <span className="sticker" style={sticker(400, 70, 'var(--green-fill)', 6, '.9s,1s', '#fff')}>Aracaju, SE</span>
           <span className="sticker" style={sticker(30, 640, 'var(--dsurf)', -5, '1.1s,1s', '#fff')}>Product Designer ✦</span>
           <span className="sticker" style={sticker(420, 660, 'var(--pink)', 4, '1.3s,1s')}>{t('about.sticker.since')}</span>
@@ -47,6 +47,10 @@ export default function About() {
       </section>
 
       <div className="about-body">
+        <section><SecHead label="a boneca, em 4 expressões" /><div className="exprs reveal">
+          {DOLL_POSES.map(d => <figure className="expr" key={d.id}><img src={asset(`img/doll/${d.id}.png`)} alt={`Boneca da biatriz, expressão ${d.label}`} loading="lazy" /><b>{d.label}</b></figure>)}
+        </div></section>
+
         <section><SecHead label={t('about.story')} /><div className="cards cards--4 reveal">
           <Card kicker="2011 — 2015" title={t('about.story.1.t')} body={t('about.story.1.d')} />
           <Card cls="acard--pink" kicker="2015" title={t('about.story.2.t')} body={t('about.story.2.d')} />

@@ -6,6 +6,7 @@ import { I18nProvider } from './i18n';
 import { ThemeProvider } from './theme';
 import './styles.css';
 import './plus.css';
+import './rebrand.css';
 import { initSmoothScroll } from './smoothScroll';
 initSmoothScroll();
 

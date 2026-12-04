@@ -99,7 +99,7 @@ export function FolderStage() {
         <div className="fwin__bar"><i style={{ background: 'var(--pink)' }} /><i style={{ background: 'var(--green-fill)' }} /><i style={{ background: 'var(--ink)' }} /><span>{open !== null ? `beatriz/${name(open)}` : 'beatriz/'}</span></div>
         {open === null ? (
           <div className="fwin__home" key="home">
-            <span className="fwin__avawrap"><span className="fwin__ava"><img src={asset('img/avatar/center.jpg')} alt="" /></span><Spark c="pink" s={22} cls="fwin__glow blink" /></span>
+            <span className="fwin__avawrap"><span className="fwin__ava"><img src={asset('img/doll/center.png')} alt="" /></span><Spark c="pink" s={22} cls="fwin__glow blink" /></span>
             <h3 className="fwin__t">{t('about.out.hint')} <Spark c="ink" s={26} cls="spin" /></h3>
             <p>{t('about.out.desc', { n: total })}</p>
           </div>
