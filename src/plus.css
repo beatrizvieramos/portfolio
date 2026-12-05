@@ -4,7 +4,6 @@
    Marca: rosa/verde só em pontos específicos (cursor ao clicar, selos, botões, arco do hero, status).
    Para descartar: apague este arquivo, o import em main.tsx e a seta em ProjectCard.tsx.
    ====================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap');
 
 html:not([data-theme="dark"]){
   --ink:#1B1B1B; --ink-soft:#262626; --paper:#F7F7F6; --mist:#EFEFED; --gray:#6E6E6B; --line:rgba(27,27,27,.10);
@@ -16,7 +15,7 @@ html[data-theme="dark"]{
   --ink:#EEEEEC; --paper:#121212; --mist:#191919; --gray:#9A9A96; --line:rgba(238,238,236,.10); --card:#1A1A1A;
   --dsurf:#1A1A1A; --nav-bg:rgba(18,18,18,.82); --ghost:#191919; --focus:#EEEEEC; --pink-soft:#1E1E1E;
 }
-:root{--font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--display:'Montserrat','Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--font:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--display:'Lexend','Hanken Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 body{font-family:var(--font)}
 
 /* grade fina de fundo, entra suave no carregamento (como a referência) */
