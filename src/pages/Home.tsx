@@ -87,12 +87,12 @@ function Hero() {
         <DollTurn />
       </div>
       <span className="hero__tool" aria-hidden="true" style={{ left: '4%', top: '56%', animationDelay: '0s' }}><img src={asset('img/tools/figma-color.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '11%', top: '56%', animationDelay: '-2s' }}><img src={asset('img/tools/notion.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '92%', top: '31%', animationDelay: '-4s' }}><img src={asset('img/tools/claude.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '92%', top: '46%', animationDelay: '-1s' }}><img src={asset('img/tools/adobecreativecloud.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '92%', top: '16%', animationDelay: '-3s' }}><img src={asset('img/tools/vscode.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '9.5%', top: '56%', animationDelay: '-2s' }}><img src={asset('img/tools/notion.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '72%', top: '38.5%', animationDelay: '-4s' }}><img src={asset('img/tools/claude.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '77%', top: '38.5%', animationDelay: '-1s' }}><img src={asset('img/tools/adobecreativecloud.svg')} alt="" /></span>
+      <span className="hero__tool" aria-hidden="true" style={{ left: '82%', top: '38.5%', animationDelay: '-3s' }}><img src={asset('img/tools/vscode.svg')} alt="" /></span>
       <span className="hero__ptr hero__ptr--ink" aria-hidden="true" style={{ left: '4%', top: '47%', animationDelay: '0s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>UI Designer</b></span>
-      <span className="hero__ptr hero__ptr--pink" aria-hidden="true" style={{ left: '80%', top: '23%', animationDelay: '-2s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Webdesigner</b></span>
+      <span className="hero__ptr hero__ptr--pink" aria-hidden="true" style={{ left: '72%', top: '30%', animationDelay: '-2s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Webdesigner</b></span>
       <span className="hero__ptr hero__ptr--green" aria-hidden="true" style={{ left: '12%', top: '47%', animationDelay: '-4s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Front-end</b></span>
       <div className="hero__todo" aria-hidden="true"><b>{t('hero.todo.title')}</b>{(['hero.todo.1', 'hero.todo.2', 'hero.todo.3', 'hero.todo.4'] as Key[]).map(k => <span key={k}>✓ {t(k)}</span>)}</div>
       <div className="hero__intro">
