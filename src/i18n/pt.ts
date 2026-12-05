@@ -148,6 +148,16 @@ export const pt = {
   'case.imgAlt': '{title}: {cap}',
   'case.imgAltMobile': '{title}: mobile',
   'case.notFound': 'Projeto não encontrado',
+  'case.home': 'Início',
+  'case.projects': 'Projetos',
+  'case.youAreIn': 'Você está em',
+  'case.study': 'Estudo de caso',
+  'case.sheet': 'Ficha do projeto',
+  'case.platforms': 'Plataformas',
+  'case.deliverables': 'Entregas',
+  'case.access': 'Acesse',
+  'case.index': 'Neste projeto',
+  'case.nextLabel': 'Próximo projeto',
 
   // 404
   'nf.title': 'Página não encontrada | Beatriz Vieira Ramos',

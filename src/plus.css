@@ -15,7 +15,7 @@ html[data-theme="dark"]{
   --ink:#EEEEEC; --paper:#121212; --mist:#191919; --gray:#9A9A96; --line:rgba(238,238,236,.10); --card:#1A1A1A;
   --dsurf:#1A1A1A; --nav-bg:rgba(18,18,18,.82); --ghost:#191919; --focus:#EEEEEC; --pink-soft:#1E1E1E;
 }
-:root{--font:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--display:'Lexend','Hanken Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--font:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;--display:'Lexend',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 body{font-family:var(--font)}
 
 /* grade fina de fundo, entra suave no carregamento (como a referência) */
