@@ -150,7 +150,7 @@ html:not([data-theme="dark"]) .cx__bg{background-color:#0E0A10}
 
 /* hero: personagem um pouco à direita; caixa lilás menor (a boneca mantém o tamanho, o excesso de lilás é cortado) */
 @media (min-width:761px){
-  .hero__arch{left:70.6%;top:24%;width:clamp(186px,23.5vw,376px)}
+  .hero__arch{left:66%;top:24%;width:clamp(186px,23.5vw,376px)}
   .hero__arch canvas.doll-turn{inset:auto;left:-7%;bottom:0;width:114%;height:114%}
 }
 
