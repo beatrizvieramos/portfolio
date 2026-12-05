@@ -169,31 +169,3 @@ html:not([data-theme="dark"]) .cx__bg{background-color:#0E0A10}
 }
 /* tablet: personagem só um pouco à direita do centro (a posição final do desktop é só a partir de 1101px) */
 @media (min-width:761px) and (max-width:1100px){.hero__arch{left:58%;top:19%}}
-
-/* ======================================================================
-   PÁGINA INTERNA DO PROJETO: mesma gramática do site (título fantasma, linhas numeradas, cartões)
-   ====================================================================== */
-.case-hero .h1{letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
-.case-sheet,.case-ov{max-width:var(--wrap);margin:0 auto;padding:72px var(--pad) 0}
-.case-sheet .case-row{cursor:default}
-.case-sheet .case-row .svc__name{flex:none;width:300px;font-size:clamp(22px,2.4vw,32px);line-height:1.1}
-.case-sheet .case-row .svc__d{flex:1;width:auto;color:var(--ink);font-size:clamp(17px,1.5vw,22px);font-weight:600}
-.case-sheet .case-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.case-ov .case-overview{padding:0;grid-template-columns:minmax(0,1fr);scroll-margin-top:96px}
-.case-ov .body{max-width:820px;margin:0 auto;gap:24px}
-.shots{scroll-margin-top:96px}.shots figure{scroll-margin-top:96px}
-.case-next{max-width:var(--wrap);margin:0 auto;padding:72px var(--pad) 96px;display:grid;gap:24px;justify-items:start}
-.case-next__row{width:100%;text-decoration:none;color:inherit;border-bottom:1.5px solid var(--line)}
-.case-next__row .svc__n{width:200px}
-@media (max-width:760px){
-  .case-sheet,.case-ov{padding-top:40px}
-  .case-sheet .case-row{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding:20px 0}
-  .case-sheet .case-row .svc__name{width:auto;font-size:20px}
-  .case-sheet .case-row .svc__d{grid-column:2;font-size:16px}
-  .case-sheet .case-links .btn{width:100%}
-  .case-next__row .svc__n{width:auto;grid-area:n}
-  .case-next{padding:48px var(--pad) 64px}
-}
-.case-hero{padding-top:136px}
-@media (max-width:760px){.case-hero{padding-top:112px}}
-@media (max-width:760px){.case-ov .body .h4{font-size:20px;line-height:1.35}.case-ov .body p:not(.h4){font-size:16px;line-height:1.65}}
