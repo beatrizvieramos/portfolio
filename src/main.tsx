@@ -7,6 +7,7 @@ import { ThemeProvider } from './theme';
 import './styles.css';
 import './plus.css';
 import './rebrand.css';
+import './brandbits.css';
 import { initSmoothScroll } from './smoothScroll';
 initSmoothScroll();
 

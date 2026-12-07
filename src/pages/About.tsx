@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { site } from '../data/projects';
 import { SecHead, Spark, Arrow, asset, Doll, DOLL_POSES, type Vars } from '../components/ui';
+import { Px, Tape } from '../components/BrandBits';
 import { ContactStage, TypeOn } from '../components/ContactStage';
 import { FolderStage } from '../components/FolderStage';
 import { TypeWriter } from '../components/TypeWriter';
@@ -29,7 +30,7 @@ export default function About() {
   return (
     <main>
       <section className="about-hero">
-        <div><span className="label g">{t('about.kicker')}</span><h1 className="h1">{t('about.h1a')}<span className="g">{t('about.h1b')}</span></h1>
+        <div><span className="label g">{t('about.kicker')}</span><h1 className="h1">{t('about.h1a')}<span className="g">{t('about.h1b')}</span><span className="hand-inline" aria-hidden="true">prazer!</span></h1>
           <p className="intro">{t('about.intro')}</p>
           <div className="facts">
             <span className="fact" style={{ background: 'var(--green-fill)', color: '#fff' }}>Aracaju · SE</span><span className="fact" style={{ background: 'var(--dsurf)', color: '#fff' }}>Product Designer</span>
@@ -38,6 +39,8 @@ export default function About() {
           <div className="blob" />
           <div className="polaroid"><img src={asset('img/me/foto.jpg')} alt="" /><b>biatriz ✦</b></div>
           <div className="arch2"><Doll track="parent" /></div>
+          <Tape style={{ left: 215, top: 56, rotate: '3deg' }} />
+          <Px k="heart" style={{ left: 398, top: 214 }} delay={1} /><Px k="ghost" style={{ left: 14, top: 540 }} delay={3} />
           <span className="sticker" style={sticker(400, 70, 'var(--green-fill)', 6, '.9s,1s', '#fff')}>Aracaju, SE</span>
           <span className="sticker" style={sticker(30, 640, 'var(--dsurf)', -5, '1.1s,1s', '#fff')}>Product Designer ✦</span>
           <span className="sticker" style={sticker(420, 660, 'var(--pink)', 4, '1.3s,1s')}>{t('about.sticker.since')}</span>

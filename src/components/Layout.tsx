@@ -125,7 +125,7 @@ function PageEffects() {
 
 const CURSOR_STAR = 'M16 2C16.9 10.4 21.6 15.1 30 16C21.6 16.9 16.9 21.6 16 30C15.1 21.6 10.4 16.9 2 16C10.4 15.1 15.1 10.4 16 2Z';
 
-/** Cursor próprio: estrela rosa da marca com borda verde; cresce sobre links e botões. Só com mouse. */
+/** Cursor próprio: sticker de cursor com óculos da marca; cresce e inclina sobre links e botões. Só com mouse. */
 function StarCursor() {
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -143,7 +143,7 @@ function StarCursor() {
     const enter = () => { if (on) d.style.opacity = '1'; };
     const tick = () => {
       x += (tx - x) * 0.45; y += (ty - y) * 0.45;
-      d.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
+      d.style.transform = `translate(${x - 15}px,${y - 5}px)`;
       raf = requestAnimationFrame(tick);
     };
     addEventListener('mousemove', move, { passive: true });
@@ -160,7 +160,7 @@ function StarCursor() {
   }, []);
   return (
     <div ref={el} className="star-cursor" aria-hidden="true">
-      <svg viewBox="0 0 32 32"><path d={CURSOR_STAR} fill="#F4A6C8" stroke="var(--cursor-stroke)" strokeWidth="2" strokeLinejoin="round" /></svg>
+      <img src={asset('img/brand-bits/cursor.png')} alt="" draggable={false} />
     </div>
   );
 }
