@@ -7,7 +7,7 @@ const SIZES: Record<Mascot, [number, number]> = { ghost: [54, 54], heart: [54, 5
 /** Mascote em pixel da marca, decorativo e sutil (flutua devagar). */
 export function Px({ k, style, delay = 0 }: { k: Mascot; style?: CSSProperties; delay?: number }) {
   const [w, h] = SIZES[k];
-  return <img className="bit bit--px" src={asset(`img/brand-bits/${k}.png`)} alt="" aria-hidden="true" width={w} height={h} style={{ ...style, animationDelay: `${-delay}s` }} />;
+  return <img className={`bit bit--px bit--${k}`} src={asset(`img/brand-bits/${k}.png`)} alt="" aria-hidden="true" width={w} height={h} style={{ ...style, animationDelay: `${-delay}s` }} />;
 }
 
 /** Fita adesiva translúcida. */

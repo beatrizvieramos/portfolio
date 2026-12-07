@@ -1,7 +1,15 @@
 /* Referências sutis da marca (mascotes pixel, fita, anotação à mão, grão) */
 .bit{position:absolute;pointer-events:none;user-select:none}
-.bit--px{image-rendering:pixelated;animation:bitFloat 7s ease-in-out infinite;z-index:3;filter:drop-shadow(0 3px 6px rgba(10,9,9,.12))}
-@keyframes bitFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.bit--px{image-rendering:pixelated;z-index:3;filter:drop-shadow(0 3px 6px rgba(10,9,9,.12));will-change:translate,scale,rotate}
+/* movimento "pixel": passos curtos (steps) para combinar com os mascotes */
+.bit--ghost{animation:bitGhost 4.8s steps(8,end) infinite}
+.bit--heart{animation:bitHeart 2.6s steps(1,end) infinite}
+.bit--slime{animation:bitSlime 3.4s steps(1,end) infinite}
+@keyframes bitGhost{0%{translate:0 0}25%{translate:6px -8px}50%{translate:0 -14px}75%{translate:-6px -8px}100%{translate:0 0}}
+@keyframes bitHeart{0%,100%{scale:1;rotate:0deg}12%{scale:1.14;rotate:-4deg}24%{scale:1;rotate:0deg}36%{scale:1.1;rotate:3deg}48%{scale:1;rotate:0deg}}
+@keyframes bitSlime{0%,100%{translate:0 0;scale:1 1}15%{translate:0 2px;scale:1.1 .86}30%{translate:0 -18px;scale:.92 1.12}45%{translate:0 -22px;scale:.95 1.06}60%{translate:0 0;scale:1.12 .84}75%{translate:0 0;scale:.97 1.03}}
+.bit--hand{animation:bitWiggle 3.2s steps(1,end) infinite}
+@keyframes bitWiggle{0%,100%{rotate:-6deg}20%{rotate:-2deg}40%{rotate:-8deg}60%{rotate:-3deg}80%{rotate:-7deg}}
 .bit--tape{width:110px;height:30px;background:rgba(255,255,255,.55);border:1px solid rgba(10,9,9,.06);box-shadow:0 1px 3px rgba(10,9,9,.1);backdrop-filter:blur(2px);z-index:6}
 .bit--hand{font-family:'Delicious Handrawn','Lexend',cursive;font-size:36px;line-height:1;color:#E0457F;white-space:nowrap;z-index:4;rotate:-6deg}
 html[data-theme="dark"] .bit--tape{background:rgba(255,255,255,.22)}
@@ -12,8 +20,8 @@ html[data-theme="dark"] .hand-inline{color:#F4A6C8}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 html[data-theme="dark"] body::after{opacity:.07;mix-blend-mode:screen}
 /* cursor próprio: óculos */
-.star-cursor{width:44px;height:auto}
+.star-cursor{width:32px;height:auto}
 .star-cursor img{display:block;width:100%;height:auto;transform-origin:35% 10%;transition:transform .25s cubic-bezier(.2,.9,.3,1.4);filter:drop-shadow(0 3px 5px rgba(10,9,9,.25))}
 .star-cursor.big img{transform:scale(1.18) rotate(-6deg)}
-@media (max-width:760px){.bit--hand{font-size:26px}.bit--px{transform:scale(.8)}}
-@media (prefers-reduced-motion:reduce){.bit--px{animation:none}}
+@media (max-width:760px){.bit--hand{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.bit--px,.bit--hand{animation:none}}

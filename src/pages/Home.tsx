@@ -96,10 +96,10 @@ function Hero() {
       <span className="hero__ptr hero__ptr--pink" aria-hidden="true" style={{ left: '72%', top: '30%', animationDelay: '-2s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Webdesigner</b></span>
       <span className="hero__ptr hero__ptr--green" aria-hidden="true" style={{ left: '12%', top: '47%', animationDelay: '-4s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Front-end</b></span>
       <Tape style={{ left: '50%', top: '17.6%', translate: '-50% 0', rotate: '-3deg' }} />
-      <Hand style={{ left: '66%', top: '24%' }}>oi!</Hand>
-      <Px k="heart" style={{ left: '21%', top: '60%' }} delay={1} />
-      <Px k="ghost" style={{ left: '6%', top: '67%' }} delay={3} />
-      <Px k="slime" style={{ left: '87%', top: '63%' }} delay={5} />
+      <Hand style={{ left: '69.5%', top: '21%' }}>oi!</Hand>
+      <Px k="heart" style={{ left: '80%', top: '12%' }} delay={1} />
+      <Px k="ghost" style={{ left: '4%', top: '66%' }} delay={3} />
+      <Px k="slime" style={{ left: '57%', top: '88%' }} delay={5} />
       <div className="hero__todo" aria-hidden="true"><b>{t('hero.todo.title')}</b>{(['hero.todo.1', 'hero.todo.2', 'hero.todo.3', 'hero.todo.4'] as Key[]).map(k => <span key={k}>✓ {t(k)}</span>)}</div>
       <div className="hero__intro">
         <div className="hero__status"><span className="pill-status"><i aria-hidden="true" />{t('hero.status')}</span><p className="now"><span className="label now__chip">{t('hero.now')}</span>{t('hero.nowRole')}</p></div>

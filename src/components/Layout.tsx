@@ -143,7 +143,7 @@ function StarCursor() {
     const enter = () => { if (on) d.style.opacity = '1'; };
     const tick = () => {
       x += (tx - x) * 0.45; y += (ty - y) * 0.45;
-      d.style.transform = `translate(${x - 15}px,${y - 5}px)`;
+      d.style.transform = `translate(${x - 11}px,${y - 4}px)`;
       raf = requestAnimationFrame(tick);
     };
     addEventListener('mousemove', move, { passive: true });
