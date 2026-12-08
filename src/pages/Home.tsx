@@ -79,32 +79,27 @@ const sp = (left: string, top: string): Vars => ({ left, top });
 
 function Hero() {
   const { t } = useI18n();
+  const tools = ['figma-color', 'notion', 'claude', 'adobecreativecloud', 'vscode'];
   return (
-    <section className="hero" aria-label={t('hero.aria')}>
+    <section className="hx" aria-label={t('hero.aria')}>
       <h1 className="sr">{t('hero.h1')}</h1>
-      <div className="name name--outline" aria-hidden="true"><Letters text="BEATRIZ" /></div>
-      <div className="name name--solid" aria-hidden="true"><Letters text="VIEIRA" /></div>
-      <div className="hero__arch" aria-hidden="true">
-        <DollTurn />
+      <div className="hx__copy">
+        <span className="pill-status"><i aria-hidden="true" />{t('hero.status')}</span>
+        <div className="hx__name" aria-hidden="true">
+          <span className="hx__l1"><Letters text="beatriz" /></span>
+          <span className="hx__l2"><Letters text="vieira" /></span>
+        </div>
+        <p className="hx__roles"><span>UI Designer</span><i aria-hidden="true">✦</i><span>Product Designer</span><i aria-hidden="true">✦</i><span>Webdesigner &amp; Front-end</span></p>
+        <div className="hx__actions"><a className="btn btn--dark" href="#projetos">{t('hero.projects')} <Arrow d="down" /></a><a className="btn btn--outline" href={asset('curriculo-beatriz.pdf')} download>{t('hero.cv')}</a></div>
+        <div className="hx__tools" aria-hidden="true"><span className="label">{t('hero.daily')}</span>{tools.map(n => <span className="hx__tool" key={n}><img src={asset(`img/tools/${n}.svg`)} alt="" /></span>)}</div>
       </div>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '4%', top: '56%', animationDelay: '0s' }}><img src={asset('img/tools/figma-color.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '9.5%', top: '56%', animationDelay: '-2s' }}><img src={asset('img/tools/notion.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '72%', top: '38.5%', animationDelay: '-4s' }}><img src={asset('img/tools/claude.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '77%', top: '38.5%', animationDelay: '-1s' }}><img src={asset('img/tools/adobecreativecloud.svg')} alt="" /></span>
-      <span className="hero__tool" aria-hidden="true" style={{ left: '82%', top: '38.5%', animationDelay: '-3s' }}><img src={asset('img/tools/vscode.svg')} alt="" /></span>
-      <span className="hero__ptr hero__ptr--ink" aria-hidden="true" style={{ left: '4%', top: '47%', animationDelay: '0s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>UI Designer</b></span>
-      <span className="hero__ptr hero__ptr--pink" aria-hidden="true" style={{ left: '72%', top: '30%', animationDelay: '-2s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Webdesigner</b></span>
-      <span className="hero__ptr hero__ptr--green" aria-hidden="true" style={{ left: '12%', top: '47%', animationDelay: '-4s' }}><svg viewBox="0 0 16 16"><path d="M2 1.2 13.6 7.2 8.4 8.6 6.8 14 2 1.2Z" /></svg><b>Front-end</b></span>
-      <Tape style={{ left: '50%', top: '17.6%', translate: '-50% 0', rotate: '-3deg' }} />
-      <Hand style={{ left: '69.5%', top: '21%' }}>oi!</Hand>
-      <Px k="heart" style={{ left: '80%', top: '12%' }} delay={1} />
-      <Px k="ghost" style={{ left: '4%', top: '66%' }} delay={3} />
-      <Px k="slime" style={{ left: '57%', top: '88%' }} delay={5} />
-      <div className="hero__todo" aria-hidden="true"><b>{t('hero.todo.title')}</b>{(['hero.todo.1', 'hero.todo.2', 'hero.todo.3', 'hero.todo.4'] as Key[]).map(k => <span key={k}>✓ {t(k)}</span>)}</div>
-      <div className="hero__intro">
-        <div className="hero__status"><span className="pill-status"><i aria-hidden="true" />{t('hero.status')}</span><p className="now"><span className="label now__chip">{t('hero.now')}</span>{t('hero.nowRole')}</p></div>
-        <div className="label">↳  UI Designer · Product Designer · Webdesigner &amp; Front-end</div></div>
-      <div className="hero__actions"><a className="btn btn--dark" href="#projetos">{t('hero.projects')} <Arrow d="down" /></a><a className="btn btn--outline" href={asset('curriculo-beatriz.pdf')} download>{t('hero.cv')}</a></div>
+      <div className="hx__visual" aria-hidden="true">
+        <div className="hero__arch"><DollTurn /></div>
+        <div className="hero__todo"><b>{t('hero.todo.title')}</b>{((['hero.todo.1', 'hero.todo.2', 'hero.todo.3', 'hero.todo.4']) as Key[]).map(k => <span key={k}>✓ {t(k)}</span>)}</div>
+        <Hand style={{ right: '2%', top: '10%' }}>oi!</Hand>
+        <Px k="heart" style={{ left: '2%', top: '14%' }} delay={1} />
+        <Px k="ghost" style={{ right: '-7%', bottom: '4%' }} delay={3} />
+      </div>
     </section>
   );
 }

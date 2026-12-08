@@ -66,6 +66,7 @@ export const pt = {
   'hero.intro': 'Crio interfaces claras, textos que guiam e código que funciona, do conceito à entrega.',
   'hero.projects': 'Ver projetos',
   'hero.cv': 'Baixar currículo',
+  'hero.daily': 'no dia a dia',
 
   // home: seções
   'home.ghost.portfolio': 'PORTFÓLIO',

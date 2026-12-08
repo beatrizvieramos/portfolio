@@ -58,6 +58,7 @@ export const en: Partial<Dict> = {
   'hero.intro': 'I create clear interfaces, copy that guides and code that works, from concept to delivery.',
   'hero.projects': 'View projects',
   'hero.cv': 'Download résumé',
+  'hero.daily': 'day to day',
 
   'home.ghost.portfolio': 'PORTFOLIO',
   'home.portfolio': 'Selected work',
