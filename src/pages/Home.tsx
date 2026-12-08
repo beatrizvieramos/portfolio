@@ -79,7 +79,7 @@ const sp = (left: string, top: string): Vars => ({ left, top });
 
 function Hero() {
   const { t } = useI18n();
-  const tools = ['figma-color', 'notion', 'claude', 'adobecreativecloud', 'vscode'];
+  const tools = ['figma-color', 'notion', 'claude', 'adobecreativecloud', 'vscode', 'github'];
   return (
     <section className="hx" aria-label={t('hero.aria')}>
       <h1 className="sr">{t('hero.h1')}</h1>

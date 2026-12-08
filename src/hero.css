@@ -36,7 +36,7 @@ html[data-theme="dark"] .hx__tool{background:#F7F7F6;border-color:transparent}
 @media (max-width:560px){
   .hx .pill-status{font-size:13px;padding:9px 16px;white-space:nowrap}
   .hx__name{font-size:clamp(76px,27vw,150px)}
-  .hx__tools{gap:8px;flex-wrap:nowrap}.hx__tool{width:36px;height:36px}
+  .hx__tools{gap:6px;flex-wrap:nowrap}.hx__tools .label{margin-right:2px;font-size:10px}.hx__tool{width:32px;height:32px;border-radius:10px}
 }
 
 /* post-it "to-do do projeto": aparece suave e balança de leve */
