@@ -192,5 +192,6 @@ export const site = {
   whatsapp: 'https://wa.me/5579991378686',
   linkedin: 'https://www.linkedin.com/in/beatriz-vieira-ramos/',
   behance: 'https://www.behance.net/beatrizvie5aeb',
+  instagram: 'https://www.instagram.com/biatriz.io/',
   behanceBrand: 'https://www.behance.net/gallery/191676467/Biatriz-UI-Designer-Logo-Visual-identity',
 };

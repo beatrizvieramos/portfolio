@@ -772,3 +772,15 @@ html[data-theme="dark"] .fwin__ava img{filter:grayscale(1) contrast(1.05) bright
 @keyframes popIn{from{scale:.9;opacity:0}to{scale:1;opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.fol,.fwin,.fwin__home,.ffiles li{animation:none}.fol__btn:hover .fol__star,.fol__btn:focus-visible .fol__star{animation:none}.fwin__ava,.fwin__ava img,.fwin__glow{transition:none}}
+
+/* ---- Instagram: ícone no menu e no rodapé ---- */
+.nav__ig,.footer__ig{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--ink);transition:color .2s,border-color .2s,background .2s,transform .25s}
+.nav__ig:hover,.footer__ig:hover{color:var(--pink);border-color:var(--pink);transform:translateY(-2px)}
+.nav__ig:focus-visible,.footer__ig:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.footer__tools{display:flex;align-items:center;gap:12px}
+.footer__ig{color:#F8F5FB;border-color:rgba(248,245,251,.28)}
+.nav__igrow{display:none}
+@media (max-width:1100px){
+  .nav__ig{display:none}
+  .nav.open .nav__igrow{display:inline-flex;align-items:center;gap:10px}
+}

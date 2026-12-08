@@ -8,6 +8,17 @@ import { useTheme } from '../theme';
 
 const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Ícone do Instagram (traço, herda a cor do texto). */
+function InstaIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg className="igico" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5.2" />
+      <circle cx="12" cy="12" r="4.1" />
+      <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 function Nav() {
   const { t } = useI18n();
   const { theme } = useTheme();
@@ -43,10 +54,12 @@ function Nav() {
         <Link to="/sobre" onClick={close} {...cur('sobre-page')}>{t('nav.about')}</Link>
         <Link to={to('experiencia')} onClick={close} {...cur('experiencia')}>{t('nav.experience')}</Link>
         <Link to={to('contato')} onClick={close} {...cur('contato')}>{t('nav.contact')}</Link>
+        <a className="nav__igrow" href={site.instagram} target="_blank" rel="noopener noreferrer" onClick={close}><InstaIcon size={20} /> Instagram</a>
         <div className="nav__lang"><span className="label">{t('lang.label')}</span><LangSwitch /></div>
       </nav>
       <div className="nav__end">
         <LangSwitch className="nav__langbar" />
+        <a className="nav__ig" href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram @biatriz.io" title="Instagram"><InstaIcon /></a>
         <Link className="btn btn--dark nav__cta" to={to('contato')} onClick={close}>{t('nav.cta')} <Arrow d="ne" /></Link>
         <button className="nav__burger" aria-label={open ? t('nav.close') : t('nav.open')} aria-expanded={open} onClick={() => setOpen(o => !o)}><span /><span /></button>
       </div>
@@ -64,13 +77,16 @@ function Footer() {
       <i className="fstar spin-r" style={{ left: '42%', top: '-6%', width: 120 }}><GradStar id="g2" /></i>
       <div className="footer__top">
         <Link className="footer__logo" to="/" aria-label="biatriz"><Logo cls="wm--foot" /></Link>
-                <LangSwitch variant="dark" className="footer__lang" />
+        <div className="footer__tools">
+          <a className="footer__ig" href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram @biatriz.io" title="Instagram"><InstaIcon /></a>
+          <LangSwitch variant="dark" className="footer__lang" />
+        </div>
       </div>
       <div className="fgrid">
         <div><span className="label">{t('foot.pages')}</span>
           <Link to="/">{t('foot.home')}</Link><Link to="/projetos">{t('nav.projects')}</Link><Link to={to('servicos')}>{t('nav.services')}</Link><Link to={to('ferramentas')}>{t('nav.tools')}</Link><Link to="/sobre">{t('nav.about')}</Link><Link to={to('experiencia')}>{t('nav.experience')}</Link><Link to={to('contato')}>{t('nav.contact')}</Link></div>
         <div><span className="label">{t('foot.social')}</span>
-          <a href={site.behance} target="_blank" rel="noopener">Behance <Arrow d="ne" /></a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a><a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp <Arrow d="ne" /></a></div>
+          <a href={site.instagram} target="_blank" rel="noopener">Instagram <Arrow d="ne" /></a><a href={site.behance} target="_blank" rel="noopener">Behance <Arrow d="ne" /></a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a><a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp <Arrow d="ne" /></a></div>
         <div><span className="label">{t('foot.contact')}</span>
           <a href={`mailto:${site.email}`}>{site.email}</a><a href={site.whatsapp} target="_blank" rel="noopener">{site.phone}</a><a href={asset('curriculo-beatriz.pdf')} download>{t('hero.cv')} <Arrow d="down" /></a></div>
         <div><span className="label">{t('foot.studio')}</span><p>{t('foot.based')}</p><p>{t('foot.remote')}</p></div>
@@ -125,7 +141,7 @@ function PageEffects() {
 
 const CURSOR_STAR = 'M16 2C16.9 10.4 21.6 15.1 30 16C21.6 16.9 16.9 21.6 16 30C15.1 21.6 10.4 16.9 2 16C10.4 15.1 15.1 10.4 16 2Z';
 
-/** Cursor próprio: sticker de cursor com óculos da marca; cresce e inclina sobre links e botões. Só com mouse. */
+/** Cursor próprio: estrela da marca; cresce sobre links e botões. Só com mouse. */
 function StarCursor() {
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -143,7 +159,7 @@ function StarCursor() {
     const enter = () => { if (on) d.style.opacity = '1'; };
     const tick = () => {
       x += (tx - x) * 0.45; y += (ty - y) * 0.45;
-      d.style.transform = `translate(${x - 11}px,${y - 4}px)`;
+      d.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
       raf = requestAnimationFrame(tick);
     };
     addEventListener('mousemove', move, { passive: true });
@@ -160,7 +176,7 @@ function StarCursor() {
   }, []);
   return (
     <div ref={el} className="star-cursor" aria-hidden="true">
-      <img src={asset('img/brand-bits/cursor.png')} alt="" draggable={false} />
+      <svg viewBox="0 0 32 32"><path d={CURSOR_STAR} fill="#F4A6C8" stroke="var(--cursor-stroke)" strokeWidth="2" strokeLinejoin="round" /></svg>
     </div>
   );
 }
