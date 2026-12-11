@@ -1,6 +1,16 @@
 export interface ProjectI18n { cat?: string; tags?: string[]; lead?: string; paras?: string[]; role?: string[]; caps?: string[]; mobileCap?: string }
 
 export const projectsEN: Record<string, ProjectI18n> = {
+  'arcane-t1': {
+    cat: `Website`,
+    lead: `Personal study of a conceptual website for the series Arcane: there is no official site for the show, so I designed what it would feel like to enter Piltover and Zaun in the browser, with seven characters and seven themes that change the color, text and mood of the page. Independent concept, with no affiliation with Riot Games, Fortiche or Netflix.`,
+    paras: [
+      `The home follows the journey of the series: a hero that switches character (Jinx, Vi, Caitlyn, Jayce, Viktor, Silco and Ekko), worlds in cards that rise on hover, the story in three acts, the cast with a theme selector, Silco's looping scene, the turntable, the nine episodes and a graffiti footer. Each character choice changes palette, text and atmosphere together.`,
+      `Interactions take center stage: Jinx's monkey that walks, claps its cymbals and explodes, the turntable where the needle drops, the disc spins and side B opens Noxus with embers and fog, and the ARCANE graffiti that paints, glows and drips. The design system brings together color, typography and spacing variables, and the project was designed for Desktop, Tablet and Mobile. It is still a design project: the site has not been coded.`,
+    ],
+    role: [`UI Design`, `Webdesigner`, `Design System`, `Motion`],
+    caps: [`Presentation · Mockups`, `Home · Desktop`],
+  },
   'genshin-impact': {
     cat: `Website`,
     lead: `Personal study redesigning the official Genshin Impact website: an experience with clearer hierarchy, more coherent information architecture and a nicer feel on any screen. Independent concept, with no official affiliation.`,
