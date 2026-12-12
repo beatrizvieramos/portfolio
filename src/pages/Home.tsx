@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { projects, site } from '../data/projects';
+import { projects, site, featuredProjects as FEATURED } from '../data/projects';
 import { ProjectCard, FILTERS, groupOf } from '../components/ProjectCard';
 import { Band, SecTitle, Spark, asset, type Vars, Arrow, DollTurn } from '../components/ui';
 import { Px, Tape, Hand } from '../components/BrandBits';
@@ -8,9 +8,6 @@ import { ContactStage, TypeOn } from '../components/ContactStage';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n, type Key } from '../i18n';
 
-// Destaques do filtro 'Todos' (ordem = ordem na grade de 2 colunas): mistura produto/IA, sites no ar e os estudos com mais impacto visual
-const FEATURED = ['gerador-de-criativos', 'coraline-movie', 'gsp', 'renascimento', 'hacasa-personalize', 'arcane-t1', 'stanza', 'skill-mapa-de-conteudo', 'gerador-de-landing-pages']
-  .map(slug => projects.find(p => p.slug === slug)!);
 
 const services: [string, string, Key][] = [
   ['01', 'Product Design & UX', 'svc.1.d'],

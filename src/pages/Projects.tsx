@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { projects } from '../data/projects';
+import { projects, projectsByRelevance } from '../data/projects';
 import { ProjectCard, FILTERS, groupOf } from '../components/ProjectCard';
 import { SecTitle, Ext, Arrow } from '../components/ui';
 import { site } from '../data/projects';
@@ -22,7 +22,7 @@ export default function Projects() {
   const { t } = useI18n();
   useDocumentTitle(t('projects.metaTitle'), t('projects.desc'));
   const [filter, setFilter] = useState<string>('all');
-  const list = projects.filter(p => filter === 'all' || groupOf(p) === filter);
+  const list = filter === 'all' ? projectsByRelevance : projects.filter(p => groupOf(p) === filter);
   const [titleKey, descKey] = HEADERS[filter];
   const idx = FILTERS.findIndex(f => f[0] === filter);
   return (

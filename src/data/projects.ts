@@ -201,3 +201,9 @@ export const site = {
   instagram: 'https://www.instagram.com/biatriz.io/',
   behanceBrand: 'https://www.behance.net/gallery/191676467/Biatriz-UI-Designer-Logo-Visual-identity',
 };
+
+// Projetos de destaque (ordem de exibição): abrem o filtro 'Todos' na home e na listagem
+export const FEATURED_SLUGS = ['gerador-de-criativos', 'coraline-movie', 'gsp', 'renascimento', 'hacasa-personalize', 'arcane-t1', 'stanza', 'skill-mapa-de-conteudo', 'gerador-de-landing-pages'];
+export const featuredProjects = FEATURED_SLUGS.map(slug => projects.find(p => p.slug === slug)!);
+// destaques primeiro, depois o restante na ordem original
+export const projectsByRelevance = [...featuredProjects, ...projects.filter(p => !FEATURED_SLUGS.includes(p.slug))];
