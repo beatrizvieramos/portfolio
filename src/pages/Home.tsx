@@ -8,7 +8,9 @@ import { ContactStage, TypeOn } from '../components/ContactStage';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n, type Key } from '../i18n';
 
-const FEATURED = 7;
+// Destaques do filtro 'Todos' (ordem = ordem na grade de 2 colunas): mistura produto/IA, sites no ar e os estudos com mais impacto visual
+const FEATURED = ['gerador-de-criativos', 'coraline-movie', 'gsp', 'renascimento', 'hacasa-personalize', 'arcane-t1', 'stanza', 'skill-mapa-de-conteudo', 'gerador-de-landing-pages']
+  .map(slug => projects.find(p => p.slug === slug)!);
 
 const services: [string, string, Key][] = [
   ['01', 'Product Design & UX', 'svc.1.d'],
@@ -198,8 +200,8 @@ export default function Home() {
   const { t } = useI18n();
   useDocumentTitle(t('home.title'), t('home.desc'));
   const [filter, setFilter] = useState<string>('all');
-  // 'Todos' mostra os destaques; os outros filtros procuram em todos os projetos (os primeiros 7 não têm Ferramentas nem a maioria dos Produtos)
-  const featured = filter === 'all' ? projects.slice(0, FEATURED) : projects.filter(p => groupOf(p) === filter);
+  // 'Todos' mostra os destaques curados; os outros filtros listam todos os projetos do grupo
+  const featured = filter === 'all' ? FEATURED : projects.filter(p => groupOf(p) === filter);
 
   return (
     <main>
