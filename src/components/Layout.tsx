@@ -125,13 +125,16 @@ function PageEffects() {
   useEffect(() => {
     const ghosts = [...document.querySelectorAll<HTMLElement>('.ghost')];
     if (!ghosts.length || reduce) return;
-    const upd = () => ghosts.forEach(g => {
+    if (matchMedia('(pointer: coarse)').matches) return;          // celular: sem parallax no scroll (menos trabalho por frame)
+    let tick = false;
+    const upd = () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; step(); }); };
+    const step = () => ghosts.forEach(g => {
       const r = g.parentElement!.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       const p = (r.top + r.height / 2) / innerHeight - 0.5;
       g.style.transform = `translateX(calc(-50% + ${p * -120}px))`;
     });
-    addEventListener('scroll', upd, { passive: true }); upd();
+    addEventListener('scroll', upd, { passive: true }); step();
     return () => removeEventListener('scroll', upd);
   }, [pathname]);
 

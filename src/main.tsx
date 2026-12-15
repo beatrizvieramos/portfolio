@@ -9,6 +9,7 @@ import './plus.css';
 import './rebrand.css';
 import './brandbits.css';
 import './hero.css';
+import './recruiter.css';
 import { initSmoothScroll } from './smoothScroll';
 initSmoothScroll();
 

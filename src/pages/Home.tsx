@@ -27,47 +27,22 @@ const toolGroups: { name: Key; cls: string; tools: [string, React.ReactNode][] }
 ];
 
 // período/curso: texto fixo ou chave do dicionário (marcada com "@"); empresas, instituições e cidades não são traduzidas
-const jobs = [['2024 — @exp.now', 'Alfama Web', 'Product/UI Designer & Front-end', 'Aracaju / SE'], ['2021 — 2024', 'Agência Acerte', 'Front-end & UI Designer', 'Aracaju / SE'], ['2016 — 2021', 'Freelancer', 'Web Designer & Front-end', 'Aracaju / SE'], ['2015', 'Alfama Web', 'Front-end & Web Designer', 'Aracaju / SE']];
+const jobs = [['2024 — @exp.now', 'Alfama Web', 'Product/UI Designer & Front-end', 'Aracaju / SE', '@exp.d1'], ['2021 — 2024', 'Agência Acerte', 'Front-end & UI Designer', 'Aracaju / SE', '@exp.d2'], ['2016 — 2021', 'Freelancer', 'Web Designer & Front-end', 'Aracaju / SE', '@exp.d3'], ['2015', 'Alfama Web', 'Front-end & Web Designer', 'Aracaju / SE', '@exp.d4']];
 const studies = [['2011 — 2015', 'UNIT', '@study.design', 'Aracaju / SE'], ['@exp.inProgress', 'EBAC', '@study.ebacPost', '@exp.online'], ['2026', 'EBAC', '@study.ebacUx', '@exp.online'], ['2026', 'Samsung Ocean', '@study.samsung', '@exp.online'], ['2026', 'Clube de UI · DesignBoost', '@study.club', '@exp.online'], ['2026', 'TERA', '@study.tera', '@exp.online'], ['2023', 'Alura', '@study.alura', '@exp.online']];
 const ExpRows = ({ rows }: { rows: string[][] }) => {
   const { t } = useI18n();
   const tx = (v: string) => v.replace(/@([\w.]+)/g, (_, k) => t(k as Key));
-  return <>{rows.map((r, i) => <div className="exp" key={i}><span>{tx(r[0])}</span><span className="h4">{r[1]}</span><span>{tx(r[2])}</span><span>{tx(r[3])}</span></div>)}</>;
+  return <>{rows.map((r, i) => <div className="exp" key={i}><span>{tx(r[0])}</span><span className="h4">{r[1]}</span><span>{tx(r[2])}{r[4] && <small className="exp__d">{tx(r[4])}</small>}</span><span>{tx(r[3])}</span></div>)}</>;
 };
 
 const ToolsGrid = () => {
   const { t } = useI18n();
-  const wrap = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const paused = useRef(false);
-  const goTo = useRef<(i: number) => void>(() => {});
-  const [cur, setCur] = useState(0);
-  const n = toolGroups.length;
-  // loop infinito: a lista é renderizada duas vezes; avança um card e, ao fim da 1ª volta, volta ao início sem animação
-  useEffect(() => {
-    const tr = track.current;
-    if (!tr) return;
-    let idx = 0;
-    const sync = () => setCur(idx % n);
-    const unit = () => { const c = tr.children[0] as HTMLElement | undefined; return c ? c.offsetWidth + 16 : 0; };
-    const place = (animate: boolean) => { tr.style.transition = animate ? 'transform .7s cubic-bezier(.3,.7,.2,1)' : 'none'; tr.style.transform = `translateX(${-idx * unit()}px)`; sync(); };
-    goTo.current = (i: number) => { idx = i; place(true); };
-    const onResize = () => place(false);
-    window.addEventListener('resize', onResize);
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const id = reduce ? 0 : window.setInterval(() => { if (paused.current) return; idx += 1; place(true); window.setTimeout(() => { if (idx >= n) { idx = 0; place(false); } }, 760); }, 2400);
-    return () => { window.clearInterval(id); window.removeEventListener('resize', onResize); };
-  }, [n]);
-  const hold = (v: boolean) => () => { paused.current = v; };
   return (
-    <div className="groups" ref={wrap} aria-roledescription="carousel" aria-label={t('home.tools')} onMouseEnter={hold(true)} onMouseLeave={hold(false)} onFocus={hold(true)} onBlur={hold(false)}>
-      <div className="groups__track" ref={track}>
-        {[...toolGroups, ...toolGroups].map((g, i) => (
-          <div className={`group ${g.cls}`} key={i} aria-hidden={i >= n || undefined}><span className="label">{t(g.name)}</span>
-            <div className="tools">{g.tools.map(([nm, icon]) => <div className="tool" key={nm}>{icon}<span>{nm}</span></div>)}</div></div>
-        ))}
-      </div>
-      <div className="tdots">{toolGroups.map((g, i) => <button key={g.name} type="button" className="tdot" aria-label={t(g.name)} aria-current={cur === i ? 'true' : undefined} onClick={() => goTo.current(i)} />)}</div>
+    <div className="tgrid">
+      {toolGroups.map(g => (
+        <div className={`group ${g.cls}`} key={g.name}><span className="label">{t(g.name)}</span>
+          <div className="tools">{g.tools.map(([nm, icon]) => <div className="tool" key={nm}>{icon}<span>{nm}</span></div>)}</div></div>
+      ))}
     </div>
   );
 };
@@ -202,6 +177,16 @@ function Process() {
   );
 }
 
+/** Faixa logo abaixo do hero: experiência e marcas à vista para quem faz triagem. */
+function Proof() {
+  const { t } = useI18n();
+  return (
+    <section className="proof" aria-label={t('home.exp')}><div className="wrap proof__in">
+      {([1, 2, 3, 4] as const).map(n => <a className="proof__i" key={n} href="#experiencia"><span className="label">{t(`proof.${n}.k` as Key)}</span><b>{t(`proof.${n}.t` as Key)}</b><small>{t(`proof.${n}.d` as Key)}</small></a>)}
+    </div></section>
+  );
+}
+
 export default function Home() {
   const { t } = useI18n();
   useDocumentTitle(t('home.title'), t('home.desc'));
@@ -212,7 +197,7 @@ export default function Home() {
   return (
     <main>
       {heroVariant() === 'classic' ? <Hero /> : <HeroLens />}
-      <Band />
+      <Proof />
 
       <section className="section" id="projetos"><div className="wrap">
         <SecTitle ghost={t('home.ghost.portfolio')} title={t('home.portfolio')} />
@@ -222,15 +207,20 @@ export default function Home() {
           </div>
           <Link className="btn btn--outline only-desktop" to="/projetos">{t('common.viewAll')} <Arrow d="ne" /></Link>
         </div>
-        <div className="grid">
-          {featured.map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}
+        {filter === 'all' ? <>
+          <div className="grid__sep"><h3 className="h4">{t('grid.real')}</h3><p>{t('grid.realD')}</p></div>
+          <div className="grid">{featured.filter(p => !p.study).map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}</div>
+          <div className="grid__sep"><h3 className="h4">{t('grid.studies')}</h3><p>{t('grid.studiesD')}</p></div>
+          <div className="grid">
+            {featured.filter(p => p.study).map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}
           {filter === 'all' && (
             <div className="tile-cta card card--ready"><span className="label">{t('tile.label')}</span><div><h3 className="h2">{t('tile.title')}</h3>
               <div className="btns" style={{ marginTop: 28 }}>
                 <a className="btn btn--dark" href={site.behance} target="_blank" rel="noopener">Behance <Arrow d="ne" /></a>
                 <a className="btn btn--outline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a></div></div></div>
           )}
-        </div>
+          </div>
+        </> : <div className="grid">{featured.map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}</div>}
         <div className="more only-mobile"><Link className="btn btn--outline" to="/projetos">{t('common.viewAll')} <Arrow d="ne" /></Link></div>
       </div></section>
 
@@ -276,6 +266,7 @@ export default function Home() {
           <a className="btn btn--dark" href={`mailto:${site.email}`}>{t('cta.email')} <Arrow d="ne" /></a>
           <a className="btn btn--outline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a>
           <a className="btn btn--outline" href={site.behance} target="_blank" rel="noopener">Behance <Arrow d="ne" /></a>
+          <a className="btn btn--outline" href={asset('curriculo-beatriz.pdf')} download>{t('cta.cv')} <Arrow d="down" /></a>
           <a className="btn btn--pink" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp <Arrow d="ne" /></a></div>
       </>)}</ContactStage>
     </main>

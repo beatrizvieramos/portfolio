@@ -1,7 +1,8 @@
-export interface ProjectI18n { cat?: string; tags?: string[]; lead?: string; paras?: string[]; role?: string[]; caps?: string[]; mobileCap?: string }
+export interface ProjectI18n { pitch?: string; cat?: string; tags?: string[]; lead?: string; paras?: string[]; role?: string[]; caps?: string[]; mobileCap?: string }
 
 export const projectsEN: Record<string, ProjectI18n> = {
   'arcane-t1': {
+    pitch: `Conceptual website for the series Arcane, with seven characters and seven themes.`,
     cat: `Website`,
     lead: `Personal study of a conceptual website for the series Arcane: there is no official site for the show, so I designed what it would feel like to enter Piltover and Zaun in the browser, with seven characters and seven themes that change the color, text and mood of the page. Independent concept, with no affiliation with Riot Games, Fortiche or Netflix.`,
     paras: [
@@ -22,6 +23,7 @@ export const projectsEN: Record<string, ProjectI18n> = {
     caps: [`Home · Desktop`],
   },
   'coraline-movie': {
+    pitch: `Interactive one pager for the film Coraline, with design, motion and front-end all by me.`,
     cat: `Landing page`,
     lead: `Personal study of a landing page for the film Coraline, in one-pager format: a single page that takes visitors from the tiny door to the final choice, passing through the story's three color worlds. Independent concept, with no official link to the film or the studio.`,
     paras: [
@@ -32,6 +34,7 @@ export const projectsEN: Record<string, ProjectI18n> = {
     caps: [`Presentation · Cover, overview and colors`, `Home · Desktop`, `Responsive · Desktop, Tablet and Mobile`],
   },
   'renascimento': {
+    pitch: `Virtual art gallery about the Renaissance, designed and built by me.`,
     cat: `Website`,
     lead: `Personal study of a virtual art gallery about the Renaissance: a site where visitors enter the browser as if walking into a museum, going through historical context, techniques, masters and works. Independent concept.`,
     paras: [
@@ -102,6 +105,7 @@ export const projectsEN: Record<string, ProjectI18n> = {
     caps: [`Home`, `Projects`],
   },
   'gerador-de-criativos': {
+    pitch: `The broker picks the development and downloads the official artwork, already with name, phone and license number.`,
     cat: `Product`,
     lead: `Tool where the broker chooses the development and the categories and downloads the official artwork for Instagram Feed and Stories, already with name, phone and CRECI.`,
     paras: [
@@ -122,6 +126,7 @@ export const projectsEN: Record<string, ProjectI18n> = {
     caps: [`Home`, `Developments`, `Development detail`],
   },
   'gerador-de-landing-pages': {
+    pitch: `Generates launch landing pages from CV CRM and sends the leads back to the CRM.`,
     cat: `Product`,
     lead: `Tool that generates landing pages for real estate launches from the developments in CV CRM and delivers the leads back to the CRM.`,
     paras: [
@@ -143,10 +148,12 @@ export const projectsEN: Record<string, ProjectI18n> = {
     caps: [`Home`, `Developments`, `Development detail · Joya Residence`],
   },
   'gsp': {
+    pitch: `GSP website and simulator, live.`,
     cat: `Website`,
     tags: [`UI Design`, `Simulator`],
   },
   'stanza': {
+    pitch: `Stanza website, live.`,
     cat: `Website`,
   },
   'parque-arvoredo': {
@@ -339,6 +346,7 @@ export const projectsEN: Record<string, ProjectI18n> = {
     caps: [`Home`, `Design System`],
   },
   'skill-mapa-de-conteudo': {
+    pitch: `A Claude skill that reads the Figma layout and builds the content map the client needs to deliver.`,
     cat: `Tool`,
     lead: `Claude skill that reads a site's layout in Figma and generates the content map: a page that shows the client what they need to send, section by section.`,
     paras: [
@@ -360,6 +368,7 @@ export const projectsEN: Record<string, ProjectI18n> = {
     caps: [`Usage guide`],
   },
   'hacasa-personalize': {
+    pitch: `The client customizes the unit and management follows everything in one dashboard.`,
     cat: `Product`,
     lead: `HACASA unit customization platform: the client chooses the kits for each stage of the build or works on a project with an architect, and management follows everything in an admin dashboard.`,
     paras: [

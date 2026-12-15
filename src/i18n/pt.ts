@@ -3,7 +3,7 @@
 export const pt = {
   // idioma / meta
   'lang.label': 'Idioma',
-  'wa.text': 'Olá, quero fazer um orçamento ✦',
+  'wa.text': 'Olá Beatriz, vi seu portfólio e gostaria de conversar ✦',
 
   // menu
   'nav.aria': 'Principal',
@@ -30,8 +30,8 @@ export const pt = {
   'foot.copy': '© 2027 Beatriz Vieira Ramos',
 
   // botão flutuante
-  'fab.label': 'Entre em contato',
-  'fab.aria': 'Entre em contato pelo WhatsApp',
+  'fab.label': 'Vamos conversar',
+  'fab.aria': 'Vamos conversar pelo WhatsApp',
   'theme.aria': 'Alternar tema claro/escuro',
   'theme.dark': 'Ativar tema escuro',
   'theme.light': 'Ativar tema claro',
@@ -56,18 +56,18 @@ export const pt = {
   'filter.studies': 'Case de Estudo',
 
   // home: meta
-  'home.title': 'Beatriz Vieira Ramos | Product Designer, Webdesigner & Front-end',
-  'home.desc': 'Portfólio de Beatriz Vieira Ramos, Product Designer e Front-end em Aracaju (SE): projetos, serviços, ferramentas e história.',
+  'home.title': 'Beatriz Vieira Ramos | Design Engineer, Product Designer & Front-end',
+  'home.desc': 'Beatriz Vieira Ramos, Design Engineer e Product Designer em Aracaju (SE): do Figma ao front-end, com design systems e produtos digitais desde 2015.',
 
   // home: hero
   'hero.aria': 'Apresentação',
-  'hero.h1': 'Beatriz Vieira Ramos, Product Designer, Webdesigner e Front-end',
+  'hero.h1': 'Beatriz Vieira Ramos, Design Engineer, Product Designer e Front-end',
   'hero.sticker': 'Desde\n2015',
   'hero.intro': 'Crio interfaces claras, textos que guiam e código que funciona, do conceito à entrega.',
   'hero.projects': 'Ver projetos',
   'hero.cv': 'Baixar currículo',
   'hero.daily': 'no dia a dia',
-  'hero.hint': 'mova o cursor · segure o clique para ver o código',
+  'hero.hint': 'segure para ampliar',
 
   // home: seções
   'home.ghost.portfolio': 'PORTFÓLIO',
@@ -79,7 +79,7 @@ export const pt = {
   'svc.1.d': 'Pesquisa, arquitetura da informação, wireframes, prototipação e testes de usabilidade.',
   'svc.2.d': 'Web e mobile, design responsivo, Auto Layout, componentização, hierarquia visual e tipografia.',
   'svc.3.d': 'Bibliotecas de componentes, tokens e documentação legível por IA.',
-  'svc.4.d': 'HTML5, CSS3, Sass, JavaScript, Bootstrap e Ruby on Rails (básico).',
+  'svc.4.d': 'HTML5, CSS3, Sass, JavaScript e Bootstrap: do Figma ao código.',
   'home.ghost.tools': 'TOOLS',
   'home.tools': 'Ferramentas',
   'tools.design': 'Design',
@@ -119,7 +119,7 @@ export const pt = {
   'study.club': 'DS legíveis por IA · IA, UI e DS',
   'study.tera': 'Imersão Claude para Product Managers',
   'study.alura': 'UX Research',
-  'cta.kicker': '↳  Tem um projeto em mente?',
+  'cta.kicker': '↳  Tem uma vaga ou projeto em mente?',
   'cta.t1': 'Vamos criar algo ',
   'cta.t2': 'juntos?',
   'cta.email': 'Enviar e-mail',
@@ -159,7 +159,6 @@ export const pt = {
   'case.deliverables': 'Entregas',
   'case.access': 'Acesse',
   'case.index': 'Neste projeto',
-  'case.nextLabel': 'Próximo projeto',
 
   // 404
   'nf.title': 'Página não encontrada | Beatriz Vieira Ramos',
@@ -308,6 +307,38 @@ export const pt = {
   'process.3.d': 'Testes de usabilidade e ajustes.',
   'process.4.t': 'Entregar',
   'process.4.d': 'Design system, front-end e handoff legível por IA.',
+  'hero.value': 'Product Designer que também escreve código: do Figma ao front-end em produção.',
+  'grid.real': 'Trabalhos reais',
+  'grid.realD': 'Produtos e sites entregues, em uso ou publicados.',
+  'grid.studies': 'Estudos e conceitos',
+  'grid.studiesD': 'Projetos pessoais para explorar interface, motion e código.',
+  'badge.study': 'Estudo pessoal',
+  'exp.d1': 'Sites, landing pages, design systems e produtos para o mercado imobiliário.',
+  'exp.d2': 'Interfaces responsivas e front-end para sites e campanhas.',
+  'exp.d3': 'Sites e interfaces para clientes, do layout ao HTML/CSS.',
+  'exp.d4': 'Primeiros sites e interfaces, com HTML e CSS.',
+  'cta.cv': 'Baixar currículo',
+  'case.type': 'Tipo',
+  'case.typeReal': 'Projeto real',
+  'case.typeStudy': 'Estudo pessoal',
+  'case.summary': 'Resumo',
+  'case.live': 'Ver no ar',
+  'proof.1.k': 'Experiência',
+  'proof.1.t': 'Desde 2015',
+  'proof.1.d': 'Design e front-end no mesmo fluxo',
+  'proof.2.k': 'Hoje',
+  'proof.2.t': 'Alfama Web',
+  'proof.2.d': 'Product/UI Designer & Front-end',
+  'proof.3.k': '2021 — 2024',
+  'proof.3.t': 'Agência Acerte',
+  'proof.3.d': 'Front-end & UI Designer',
+  'proof.4.k': 'Marcas e clientes',
+  'proof.4.t': 'Stanza · GSP',
+  'proof.4.d': 'Entre Rios · Rede Primavera · Coesi',
+  'case.challenge': 'Desafio',
+  'case.did': 'O que eu fiz',
+  'case.delivery': 'Entrega',
+  'case.nextLabel': 'Próximo projeto',
 } as const;
 
 export type Key = keyof typeof pt;

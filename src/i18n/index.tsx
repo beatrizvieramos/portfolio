@@ -98,7 +98,7 @@ export function useI18n(): Ctx {
   return c;
 }
 
-export interface ProjectText { cat: string; tags: string[]; lead?: string; paras?: string[]; role?: string[]; caps: string[]; mobileCap?: string }
+export interface ProjectText { pitch?: string; cat: string; tags: string[]; lead?: string; paras?: string[]; role?: string[]; caps: string[]; mobileCap?: string }
 
 /** Textos do projeto no idioma atual (cat, tags, lead, paras, role, caps, mobileCap) com fallback para o português de projects.ts. */
 export function useProjectText(p?: Project): ProjectText {
@@ -119,6 +119,7 @@ export function useProjectText(p?: Project): ProjectText {
     const caps = tr?.caps && tr.caps.length === ptCaps.length ? tr.caps : ptCaps;
     if (lang !== 'pt' && caps === ptCaps && ptCaps.length) missingProjects[lang].add(`${p.slug}.caps`);
     return {
+      pitch: p.pitch ? pick('pitch', p.pitch) : undefined,
       cat: pick('cat', p.cat),
       tags: pick('tags', p.tags),
       lead: c ? pick('lead', c.lead) : undefined,

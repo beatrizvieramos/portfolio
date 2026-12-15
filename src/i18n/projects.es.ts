@@ -2,6 +2,7 @@ import type { ProjectI18n } from './projects.en';
 
 export const projectsES: Record<string, ProjectI18n> = {
   'arcane-t1': {
+    pitch: `Sitio conceptual de la serie Arcane, con siete personajes y siete temas.`,
     cat: `Website`,
     lead: `Estudio personal de un sitio conceptual para la serie Arcane: no existe un sitio oficial de la serie, así que diseñé cómo sería entrar a Piltover y Zaun desde el navegador, con siete personajes y siete temas que cambian el color, el texto y el clima de la página. Concepto independiente, sin vínculo con Riot Games, Fortiche ni Netflix.`,
     paras: [
@@ -22,6 +23,7 @@ export const projectsES: Record<string, ProjectI18n> = {
     caps: [`Home · Desktop`],
   },
   'coraline-movie': {
+    pitch: `One pager interactivo de la película Coraline, con diseño, motion y front-end hechos por mí.`,
     cat: `Landing page`,
     lead: `Estudio personal de una landing page para la película Coraline, en formato one pager: una página única que lleva a quien visita desde la puerta pequeña hasta la elección final, pasando por los tres mundos de color de la historia. Concepto independiente, sin vínculo oficial con la película ni con el estudio.`,
     paras: [
@@ -32,6 +34,7 @@ export const projectsES: Record<string, ProjectI18n> = {
     caps: [`Presentación · Portada, visión general y colores`, `Home · Desktop`, `Responsivo · Desktop, Tablet y Mobile`],
   },
   'renascimento': {
+    pitch: `Galería de arte virtual sobre el Renacimiento, diseñada y desarrollada por mí.`,
     cat: `Website`,
     lead: `Estudio personal de una galería de arte virtual sobre el Renacimiento: un sitio en el que quien visita entra al navegador como quien entra a un museo, pasando por contexto histórico, técnicas, maestros y obras. Concepto independiente.`,
     paras: [
@@ -102,6 +105,7 @@ export const projectsES: Record<string, ProjectI18n> = {
     caps: [`Home`, `Proyectos`],
   },
   'gerador-de-criativos': {
+    pitch: `El corredor elige el emprendimiento y descarga las artes oficiales, ya con nombre, celular y registro.`,
     cat: `Producto`,
     lead: `Herramienta en la que el corredor elige el emprendimiento y las categorías y descarga las artes oficiales en Instagram Feed y Stories, ya con nombre, celular y CRECI.`,
     paras: [
@@ -122,6 +126,7 @@ export const projectsES: Record<string, ProjectI18n> = {
     caps: [`Home`, `Emprendimientos`, `Detalle del emprendimiento`],
   },
   'gerador-de-landing-pages': {
+    pitch: `Genera landing pages de lanzamientos desde el CV CRM y devuelve los leads al CRM.`,
     cat: `Producto`,
     lead: `Herramienta que genera landing pages de lanzamientos inmobiliarios a partir de los emprendimientos del CV CRM y devuelve los leads al CRM.`,
     paras: [
@@ -143,10 +148,12 @@ export const projectsES: Record<string, ProjectI18n> = {
     caps: [`Home`, `Emprendimientos`, `Detalle del emprendimiento · Joya Residence`],
   },
   'gsp': {
+    pitch: `Sitio y simulador de GSP, publicado.`,
     cat: `Website`,
     tags: [`UI Design`, `Simulador`],
   },
   'stanza': {
+    pitch: `Sitio de Stanza, publicado.`,
     cat: `Website`,
   },
   'parque-arvoredo': {
@@ -338,6 +345,7 @@ export const projectsES: Record<string, ProjectI18n> = {
     caps: [`Home`, `Design System`],
   },
   'skill-mapa-de-conteudo': {
+    pitch: `Skill de Claude que lee el layout en Figma y arma el mapa del contenido que el cliente debe enviar.`,
     cat: `Herramienta`,
     lead: `Skill de Claude que lee el layout de un sitio en Figma y genera el mapa de contenido: una página que muestra al cliente lo que necesita enviar, sección por sección.`,
     paras: [
@@ -359,6 +367,7 @@ export const projectsES: Record<string, ProjectI18n> = {
     caps: [`Guía de uso`],
   },
   'hacasa-personalize': {
+    pitch: `El cliente personaliza la unidad y la gestión lo acompaña todo en un panel.`,
     cat: `Producto`,
     lead: `Plataforma de personalización de unidades de HACASA: el cliente elige los kits de cada etapa de la obra o hace un proyecto con arquitecto, y la gestión sigue todo en un panel administrativo.`,
     paras: [

@@ -4,7 +4,7 @@ import { Px, Hand } from './BrandBits';
 import { useI18n, type Key } from '../i18n';
 import '../herolens.css';
 
-const TOOLS = ['figma-color', 'notion', 'claude', 'adobecreativecloud', 'vscode', 'github'];
+const TOOLS = ['figma-color', 'vscode', 'github', 'claude'];
 const STAR = 'M12 0C12.8 7.2 16.8 11.2 24 12 16.8 12.8 12.8 16.8 12 24 11.2 16.8 7.2 12.8 0 12 7.2 11.2 11.2 7.2 12 0Z';
 
 const Star = ({ cls }: { cls: string }) => <svg className={`hl__star ${cls}`} viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>;
@@ -28,15 +28,16 @@ export function HeroLens() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fls = [...root.querySelectorAll<HTMLElement>('.hl__fl')];
     const letters = [...root.querySelectorAll<HTMLElement>('.hl__ch')].map(o => ({
-      o, i: o.firstElementChild as HTMLElement, ri: Number(o.dataset.r), e: 0, dir: Math.random() < .5 ? -1 : 1,
+      o, i: o.firstElementChild as HTMLElement, ri: Number(o.dataset.r), e: 0, cx: 0, cy: 0, dir: Math.random() < .5 ? -1 : 1,
     }));
 
     // fundo de código (preenche a lente fora do nome)
     const snip = ['const portfolio = {', '  nome: "beatriz vieira ramos",', '  cargo: ["UI Designer", "Product Designer", "Webdesigner & Front-end"],', '  stack: ["Figma", "Notion", "Claude", "VS Code", "GitHub"],', '  local: "Aracaju, SE",', '};', '', 'function projetos() {', '  return pesquisa → layout → protótipo → código;', '}', '', '.btn:hover { background: var(--pink); }', '@media (max-width: 980px) { .hl__fl { display: none } }', ''];
     // cada linha é longa o bastante para cobrir a tela inteira (a lente mostra código também à direita)
-    bg.textContent = Array.from({ length: 70 }, (_, i) => {
+    const small = innerWidth < 700, coarse = matchMedia('(pointer: coarse)').matches;   // celular: bem menos texto e 30 fps
+    bg.textContent = Array.from({ length: small ? 34 : 70 }, (_, i) => {
       let line = '', k = i;
-      while (line.length < 320) { line += '  ' + snip[k % snip.length].padEnd(58); k += 3; }
+      while (line.length < (small ? 190 : 320)) { line += '  ' + snip[k % snip.length].padEnd(58); k += 3; }
       return line;
     }).join('\n');
 
@@ -50,6 +51,14 @@ export function HeroLens() {
       c1.style.fontSize = c2.style.fontSize = (rw / (row.length * 0.56)).toFixed(1) + 'px';
       const T = title.getBoundingClientRect(), a = c1.getBoundingClientRect(), b = c2.getBoundingClientRect();
       pre.style.transform = `translate(${first.left - a.left}px, ${(T.top + T.height / 2) - (a.top + b.bottom) / 2}px)`;
+      measure();
+    };
+    // posições das letras e do título relativas ao hero: medidas só quando o layout muda (não a cada frame, evita reflow)
+    const geo = { tx: 0, ty: 0, tw: 0, th: 0 };
+    const measure = () => {
+      const R = root.getBoundingClientRect(), T = title.getBoundingClientRect();
+      geo.tx = T.left - R.left; geo.ty = T.top - R.top; geo.tw = T.width; geo.th = T.height;
+      for (const l of letters) { const r = l.o.getBoundingClientRect(); l.cx = r.left + r.width / 2 - R.left; l.cy = r.top + r.height / 2 - R.top; }
     };
     align();
     document.fonts?.ready.then(align);
@@ -76,12 +85,14 @@ export function HeroLens() {
     addEventListener('pointerup', onUp);
     addEventListener('resize', onResize);
 
+    let lastT = 0;
     const frame = (t: number) => {
+      if (coarse && t - lastT < 32) { if (visible && !reduce) raf = requestAnimationFrame(frame); return; }
+      lastT = t;
       const h = root.getBoundingClientRect();
       if (!active || t - last > 3200) {                       // sem cursor: percurso automático sobre o nome
-        const T = title.getBoundingClientRect();
-        m.tx = T.left + T.width * (.5 + .42 * Math.sin(t / 1700));
-        m.ty = T.top + T.height * (.5 + .3 * Math.sin(t / 2300));
+        m.tx = h.left + geo.tx + geo.tw * (.5 + .42 * Math.sin(t / 1700));
+        m.ty = h.top + geo.ty + geo.th * (.5 + .3 * Math.sin(t / 2300));
         L.tr = BASE();
       }
       m.x += (m.tx - m.x) * .13; m.y += (m.ty - m.y) * .13;
@@ -95,8 +106,7 @@ export function HeroLens() {
 
       const reach = Math.max(180, W * .17);
       for (const l of letters) {
-        const r = l.o.getBoundingClientRect();
-        const d = Math.hypot(r.left + r.width / 2 - m.x, (r.top + r.height / 2 - m.y) * .75);
+        const d = Math.hypot(h.left + l.cx - m.x, (h.top + l.cy - m.y) * .75);
         const f = Math.max(0, 1 - d / reach), e = f * f * (3 - 2 * f);
         l.e += (e - l.e) * .18;
         l.i.style.fontWeight = String(Math.round(760 + 140 * l.e));
@@ -126,10 +136,8 @@ export function HeroLens() {
   return (
     <section className="hl" ref={ref} aria-label={t('hero.aria')}>
       <h1 className="sr">{t('hero.h1')}</h1>
-      <div className="hl__frame" aria-hidden="true">Hero / Desktop 1600</div>
 
-      <span className="hl__status"><i aria-hidden="true" />{t('hero.status')}</span>
-      <p className="hl__roles"><span>UI Designer</span><i aria-hidden="true">✦</i><span>Product Designer</span><i aria-hidden="true">✦</i><span>Webdesigner &amp; Front-end</span></p>
+      <p className="hl__roles"><span>Design Engineer</span><i aria-hidden="true">✦</i><span>Product Designer</span><i aria-hidden="true">✦</i><span>UI &amp; Front-end</span></p>
 
       <div className="hl__sel" aria-hidden="true">
         <i className="hl__h" /><i className="hl__h" /><i className="hl__h" /><i className="hl__h" />
@@ -137,7 +145,6 @@ export function HeroLens() {
           <span className="hl__l1"><Letters text="beatriz" row={0} /></span>
           <span className="hl__l2"><Letters text="vieira" row={1} /></span>
         </div>
-        <span className="hl__pill">Lexend · ExtraBold</span>
       </div>
 
       <div className="hl__actions">
@@ -154,21 +161,14 @@ export function HeroLens() {
       <div className="hl__fl hl__fl--hand" data-k="26" aria-hidden="true"><Hand style={{ right: 0, top: 0 }}>oi!</Hand></div>
       <div className="hl__fl hl__fl--ghost" data-k="34" aria-hidden="true"><Px k="ghost" style={{ right: 0, top: 0 }} delay={3} /></div>
       <div className="hl__fl hl__fl--slime" data-k="-22" aria-hidden="true"><Px k="slime" style={{ left: 0, top: 0 }} delay={2} /></div>
-      <div className="hl__fl hl__fl--todo" data-k="-16" aria-hidden="true">
-        <div className="hl__todo"><b>{t('hero.todo.title')}</b>{(['hero.todo.1', 'hero.todo.2', 'hero.todo.3', 'hero.todo.4'] as Key[]).map(k => <span key={k}>✓ {t(k)}</span>)}</div>
-      </div>
-      <div className="hl__fl hl__fl--s1" data-k="40" aria-hidden="true"><Star cls="hl__star--b" /></div>
-      <div className="hl__fl hl__fl--s2" data-k="-36" aria-hidden="true"><Star cls="hl__star--l" /></div>
-      <div className="hl__fl hl__fl--s3" data-k="24" aria-hidden="true"><Star cls="hl__star--b hl__star--sm" /></div>
 
-      <div className="hl__hint" aria-hidden="true"><Star cls="hl__star--b hl__star--xs" />{t('hero.hint')}</div>
 
       {/* camada de código revelada pela lente */}
       <div className="hl__code" aria-hidden="true" data-nosnippet>
         <pre className="hl__bg" />
         <pre className="hl__main"><span className="ln">01</span><span className="c">{'<!-- hero · beatriz vieira ramos -->'}</span>{'\n'}
 <span className="ln">02</span><span className="p">{'<'}</span><span className="tg">section</span> <span className="a">class</span><span className="p">=</span><span className="s">"hero"</span><span className="p">{'>'}</span>{'\n'}
-<span className="ln">03</span>{'  '}<span className="p">{'<'}</span><span className="tg">p</span> <span className="a">class</span><span className="p">=</span><span className="s">"roles"</span><span className="p">{'>'}</span>UI Designer ✦ Product Designer ✦ Webdesigner &amp; Front-end<span className="p">{'</'}</span><span className="tg">p</span><span className="p">{'>'}</span>{'\n'}
+<span className="ln">03</span>{'  '}<span className="p">{'<'}</span><span className="tg">p</span> <span className="a">class</span><span className="p">=</span><span className="s">"roles"</span><span className="p">{'>'}</span>Design Engineer ✦ Product Designer ✦ UI &amp; Front-end<span className="p">{'</'}</span><span className="tg">p</span><span className="p">{'>'}</span>{'\n'}
 <span className="ln">04</span>{'  '}<span className="p">{'<'}</span><span className="tg">h1</span> <span className="a">class</span><span className="p">=</span><span className="s">"hero-title"</span><span className="p">{'>'}</span>{'\n'}
 <span className="ln">05</span>{'    '}<span className="hl__nm"><span className="hl__big" id="hl-c1">beatriz</span><span className="hl__big hl__big--b" id="hl-c2">vieira</span></span>{'\n'}
 <span className="ln">07</span>{'  '}<span className="p">{'</'}</span><span className="tg">h1</span><span className="p">{'>'}</span>{'\n'}
@@ -179,7 +179,7 @@ export function HeroLens() {
 <span className="ln">12</span><span className="k">:root</span> <span className="p">{'{'}</span> <span className="a">--ink</span><span className="p">:</span> <span className="s">#0E0A10</span><span className="p">;</span> <span className="a">--blue</span><span className="p">:</span> <span className="s">#2344E8</span><span className="p">;</span> <span className="a">--lilac</span><span className="p">:</span> <span className="s">#CDB8F0</span><span className="p">;</span> <span className="p">{'}'}</span>{'\n'}
 <span className="ln">13</span><span className="k">.hero-title</span> <span className="p">{'{'}</span> <span className="a">font</span><span className="p">:</span> <span className="s">800 14.4vw "Lexend"</span><span className="p">;</span> <span className="a">letter-spacing</span><span className="p">:</span> <span className="s">-.065em</span><span className="p">;</span> <span className="p">{'}'}</span></pre>
       </div>
-      <div className="hl__ring" aria-hidden="true"><span><Star cls="hl__star--w hl__star--xs" />&lt;/&gt; código</span></div>
+      <div className="hl__ring" aria-hidden="true"><span><Star cls="hl__star--w hl__star--xs" />&lt;/&gt; código<small>{t('hero.hint')}</small></span></div>
     </section>
   );
 }
