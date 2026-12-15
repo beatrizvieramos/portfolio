@@ -67,6 +67,7 @@ export const pt = {
   'hero.projects': 'Ver projetos',
   'hero.cv': 'Baixar currículo',
   'hero.daily': 'no dia a dia',
+  'hero.hint': 'mova o cursor · segure o clique para ver o código',
 
   // home: seções
   'home.ghost.portfolio': 'PORTFÓLIO',

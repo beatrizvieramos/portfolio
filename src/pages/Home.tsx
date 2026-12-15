@@ -4,6 +4,7 @@ import { projects, site, featuredProjects as FEATURED } from '../data/projects';
 import { ProjectCard, FILTERS, groupOf } from '../components/ProjectCard';
 import { Band, SecTitle, Spark, asset, type Vars, Arrow, DollTurn } from '../components/ui';
 import { Px, Tape, Hand } from '../components/BrandBits';
+import { HeroLens } from '../components/HeroLens';
 import { ContactStage, TypeOn } from '../components/ContactStage';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n, type Key } from '../i18n';
@@ -75,6 +76,14 @@ const ToolsGrid = () => {
 const Letters = ({ text }: { text: string }) => <>{[...text].map((c, i) => <span className="ch" key={i}>{c}</span>)}</>;
 
 const sp = (left: string, top: string): Vars => ({ left, top });
+
+/** Qual hero aparece. 'lens' = novo (design ⇄ código). 'classic' = anterior (em standby).
+ *  Para voltar ao anterior, troque a linha abaixo para 'classic'. Para comparar sem publicar: /?hero=classic ou /?hero=lens */
+const HERO_DEFAULT: 'lens' | 'classic' = 'lens';
+const heroVariant = (): 'lens' | 'classic' => {
+  const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('hero') : null;
+  return q === 'classic' || q === 'lens' ? q : HERO_DEFAULT;
+};
 
 function Hero() {
   const { t } = useI18n();
@@ -202,7 +211,7 @@ export default function Home() {
 
   return (
     <main>
-      <Hero />
+      {heroVariant() === 'classic' ? <Hero /> : <HeroLens />}
       <Band />
 
       <section className="section" id="projetos"><div className="wrap">

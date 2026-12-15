@@ -59,6 +59,7 @@ export const en: Partial<Dict> = {
   'hero.projects': 'View projects',
   'hero.cv': 'Download résumé',
   'hero.daily': 'day to day',
+  'hero.hint': 'move your cursor · hold to see the code',
 
   'home.ghost.portfolio': 'PORTFOLIO',
   'home.portfolio': 'Selected work',
