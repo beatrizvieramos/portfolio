@@ -164,7 +164,7 @@ export function HeroLens() {
       <div className="hl__hint" aria-hidden="true"><Star cls="hl__star--b hl__star--xs" />{t('hero.hint')}</div>
 
       {/* camada de código revelada pela lente */}
-      <div className="hl__code" aria-hidden="true">
+      <div className="hl__code" aria-hidden="true" data-nosnippet>
         <pre className="hl__bg" />
         <pre className="hl__main"><span className="ln">01</span><span className="c">{'<!-- hero · beatriz vieira ramos -->'}</span>{'\n'}
 <span className="ln">02</span><span className="p">{'<'}</span><span className="tg">section</span> <span className="a">class</span><span className="p">=</span><span className="s">"hero"</span><span className="p">{'>'}</span>{'\n'}
