@@ -83,3 +83,13 @@
 .more{display:flex;justify-content:center;margin-top:32px}
 .more__n{font-family:var(--mono,'DM Mono',monospace);font-size:12px;opacity:.6;margin-left:8px}
 @media (max-width:760px){.card .chip{font-size:12px;padding:6px 12px}.grid > .card .chips{min-height:84px}.more .btn{width:100%}}
+
+/* ---- Sobre no mobile: cards de foco compactos e etiquetas da colagem legíveis ---- */
+@media (max-width:760px){
+  .focus,.focus--big{min-height:0;padding:24px;border-radius:28px;gap:18px}
+  .focus .num,.focus--big .num{font-size:56px}
+  .focus--big .title,.focus:not(.focus--big) .title{font-size:26px}
+  .focus p,.focus--big p{font-size:16px}
+  .focus .top .spark{width:32px;height:32px}
+  .collage .sticker{font-size:22px;padding:14px 22px;white-space:nowrap}
+}
