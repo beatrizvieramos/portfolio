@@ -313,7 +313,7 @@ export const pt = {
   'grid.studies': 'Estudos e conceitos',
   'grid.studiesD': 'Projetos pessoais para explorar interface, motion e código.',
   'badge.study': 'Estudo pessoal',
-  'exp.d1': 'Sites, landing pages, design systems e produtos para o mercado imobiliário.',
+  'exp.d1': 'Sites no ar de Stanza e GSP Loteamentos, Gerador de Criativos, Gerador de Landing Pages e HACASA Personalize: do layout no Figma ao design system.',
   'exp.d2': 'Interfaces responsivas e front-end para sites e campanhas.',
   'exp.d3': 'Sites e interfaces para clientes, do layout ao HTML/CSS.',
   'exp.d4': 'Primeiros sites e interfaces, com HTML e CSS.',

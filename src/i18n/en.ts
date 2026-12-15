@@ -300,7 +300,7 @@ export const en: Partial<Dict> = {
   'grid.studies': 'Studies and concepts',
   'grid.studiesD': 'Personal projects to explore interface, motion and code.',
   'badge.study': 'Personal study',
-  'exp.d1': 'Websites, landing pages, design systems and products for real estate.',
+  'exp.d1': 'Live sites for Stanza and GSP Loteamentos, Creative Generator, Landing Page Generator and HACASA Personalize: from the Figma layout to the design system.',
   'exp.d2': 'Responsive interfaces and front-end for sites and campaigns.',
   'exp.d3': 'Sites and interfaces for clients, from layout to HTML/CSS.',
   'exp.d4': 'First sites and interfaces, with HTML and CSS.',
