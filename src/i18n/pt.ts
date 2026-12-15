@@ -282,6 +282,7 @@ export const pt = {
   'summary.studies': 'Cases de estudo',
   'group.aria': 'Grupo de projetos exibido',
   'group.count': '{n} projetos',
+  'projects.more': 'Ver mais projetos',
   'group.all.t': 'Todos os projetos',
   'group.all.d': 'Tudo o que já desenhei e desenvolvi, em um só lugar.',
   'group.sites.t': 'Sites',

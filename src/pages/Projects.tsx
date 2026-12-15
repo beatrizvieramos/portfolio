@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { projects, projectsByRelevance } from '../data/projects';
 import { ProjectCard, FILTERS, groupOf } from '../components/ProjectCard';
 import { SecTitle, Ext, Arrow } from '../components/ui';
@@ -22,6 +22,11 @@ export default function Projects() {
   const { t } = useI18n();
   useDocumentTitle(t('projects.metaTitle'), t('projects.desc'));
   const [filter, setFilter] = useState<string>('all');
+  // no celular a lista começa com 12 cards e cresce de 12 em 12
+  const [mobile, setMobile] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(max-width: 760px)').matches);
+  const [shown, setShown] = useState(12);
+  useEffect(() => { const m = matchMedia('(max-width: 760px)'); const f = () => setMobile(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+  useEffect(() => setShown(12), [filter]);
   const list = filter === 'all' ? projectsByRelevance : projects.filter(p => groupOf(p) === filter);
   const [titleKey, descKey] = HEADERS[filter];
   const idx = FILTERS.findIndex(f => f[0] === filter);
@@ -54,7 +59,10 @@ export default function Projects() {
           </div>
           <p className="ghead__d">{t(descKey)}</p>
         </div>
-        <div className="grid">{list.map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}</div>
+        {(() => { const vis = mobile ? list.slice(0, shown) : list; return <>
+          <div className="grid">{vis.map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}</div>
+          {vis.length < list.length && <div className="more"><button type="button" className="btn btn--outline" onClick={() => setShown(n => n + 12)}>{t('projects.more')} <span className="more__n">{vis.length}/{list.length}</span></button></div>}
+        </>; })()}
       </div></section>
     </main>
   );

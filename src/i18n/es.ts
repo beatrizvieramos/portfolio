@@ -269,6 +269,7 @@ export const es: Partial<Dict> = {
   'summary.studies': 'Casos de estudio',
   'group.aria': 'Grupo de proyectos mostrado',
   'group.count': '{n} proyectos',
+  'projects.more': 'Ver más proyectos',
   'group.all.t': 'Todos los proyectos',
   'group.all.d': 'Todo lo que he diseñado y desarrollado, en un solo lugar.',
   'group.sites.t': 'Sitios',
