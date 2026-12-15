@@ -32,8 +32,10 @@
 @media (max-width:560px){
   .proof__i{padding:20px 12px 20px 0;margin-right:12px}.proof__i b{font-size:20px}.proof__i small{font-size:13px}
   .grid__sep p{font-size:14px}
-  .tgrid{gap:10px}.tgrid .group{padding:16px;border-radius:22px}
-  .tgrid .tool{font-size:12px;padding:12px 4px}
+  .tgrid{grid-template-columns:minmax(0,1fr);gap:12px}.tgrid .group{padding:20px;border-radius:24px;min-width:0}
+  .tgrid .tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .tgrid .tool{font-size:11px;padding:12px 2px;gap:6px;min-width:0;overflow-wrap:anywhere}
+  .tgrid .tool img,.tgrid .tool .ico{width:30px;height:30px}
   .case-meta--4{grid-template-columns:1fr 1fr;gap:16px}
   .case-meta--4 .h4{font-size:16px}
 }
