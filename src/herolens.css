@@ -44,12 +44,12 @@ html[data-theme="dark"] .hl__tool{background:#F7F7F6;border-color:transparent}
 /* ---- mascotes e post-it flutuando (animações da marca: passos "pixel") ---- */
 .hl__fl{position:absolute!important;z-index:3;pointer-events:none;will-change:transform;width:0;height:0}
 .hl__fl .bit{max-width:none}
-.hl__fl .bit--px{width:clamp(44px,4.4vw,70px);height:auto}
+.hl__fl .bit--px{width:clamp(36px,3.5vw,54px);height:auto}
 .hl__fl--heart{left:11%;top:25%}
 .hl__fl--hand{right:12%;top:20%}
 .hl__fl--hand .bit--hand{font-size:clamp(28px,3.2vw,50px)}
 .hl__fl--ghost{right:9%;bottom:25%}
-.hl__fl--ghost .bit--ghost{width:clamp(52px,5.2vw,84px);z-index:5;filter:drop-shadow(3px 0 0 #1B1B1B) drop-shadow(-3px 0 0 #1B1B1B) drop-shadow(0 3px 0 #1B1B1B) drop-shadow(0 -3px 0 #1B1B1B) drop-shadow(0 8px 10px rgba(10,9,9,.18))}
+.hl__fl--ghost .bit--ghost{width:clamp(42px,4.1vw,66px);z-index:5;filter:drop-shadow(3px 0 0 #1B1B1B) drop-shadow(-3px 0 0 #1B1B1B) drop-shadow(0 3px 0 #1B1B1B) drop-shadow(0 -3px 0 #1B1B1B) drop-shadow(0 8px 10px rgba(10,9,9,.18))}
 html[data-theme="dark"] .hl__fl--ghost .bit--ghost{filter:drop-shadow(3px 0 0 #0E0A10) drop-shadow(-3px 0 0 #0E0A10) drop-shadow(0 3px 0 #0E0A10) drop-shadow(0 -3px 0 #0E0A10) drop-shadow(0 8px 10px rgba(0,0,0,.4))}
 .hl__fl--slime{left:17%;top:57%}
 .hl__fl--todo{left:4%;top:72%}
@@ -113,7 +113,7 @@ html[data-theme="dark"] .hl__code{background:#1A1220}
   .hl__actions{flex-direction:column;width:100%;margin-top:34px}
   .hl__actions .btn{width:100%;justify-content:center}
   .hl__tools{gap:6px;flex-wrap:nowrap}.hl__tools .label{margin-right:2px;font-size:10px}.hl__tool{width:34px;height:34px;border-radius:10px}
-  .hl__fl .bit--px{width:38px}.hl__fl--ghost .bit--ghost{width:46px}
+  .hl__fl .bit--px{width:30px}.hl__fl--ghost .bit--ghost{width:38px}
   .hl__fl--heart{left:8%;top:auto;bottom:62px}.hl__fl--hand{right:5%;top:17%}.hl__fl--hand .bit--hand{font-size:24px}
   .hl__fl--ghost{right:8%;top:auto;bottom:58px}
   .hl__fl--s1{right:3%;top:36%}.hl__fl--s2{left:2%;top:38%}.hl__fl--s3{display:none}
