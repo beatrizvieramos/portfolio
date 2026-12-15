@@ -33,8 +33,8 @@ export default function About() {
         <div><span className="label g">{t('about.kicker')}</span><h1 className="h1">{t('about.h1a')}<span className="g">{t('about.h1b')}</span><span className="hand-inline" aria-hidden="true">prazer!</span></h1>
           <p className="intro">{t('about.intro')}</p>
           <div className="facts">
-            <span className="fact" style={{ background: 'var(--green-fill)', color: '#fff' }}>Aracaju · SE</span><span className="fact" style={{ background: 'var(--dsurf)', color: '#fff' }}>Product Designer</span>
-            <span className="fact" style={{ background: 'var(--pink)' }}>Webdesigner</span><span className="fact" style={{ background: 'var(--mist)' }}>Front-end</span><span className="fact" style={{ background: 'var(--mist)' }}>{t('about.fact.ai')}</span></div></div>
+            <span className="fact" style={{ background: 'var(--green-fill)', color: '#fff' }}>Aracaju · SE</span><span className="fact" style={{ background: 'var(--dsurf)', color: '#fff' }}>Design Engineer</span>
+            <span className="fact" style={{ background: 'var(--pink)' }}>Product Designer</span><span className="fact" style={{ background: 'var(--mist)' }}>Front-end</span><span className="fact" style={{ background: 'var(--mist)' }}>{t('about.fact.ai')}</span></div></div>
         <div className="collage-wrap"><div className="collage" aria-hidden="true">
           <div className="blob" />
           <div className="polaroid"><img src={asset('img/me/foto.jpg')} alt="" /><b>biatriz ✦</b></div>
@@ -42,7 +42,7 @@ export default function About() {
           <Tape style={{ left: 215, top: 56, rotate: '3deg' }} />
           <Px k="heart" style={{ left: 398, top: 214 }} delay={1} /><Px k="ghost" style={{ left: 14, top: 540 }} delay={3} />
           <span className="sticker" style={sticker(400, 70, 'var(--green-fill)', 6, '.9s,1s', '#fff')}>Aracaju, SE</span>
-          <span className="sticker" style={sticker(30, 640, 'var(--dsurf)', -5, '1.1s,1s', '#fff')}>Product Designer ✦</span>
+          <span className="sticker" style={sticker(30, 640, 'var(--dsurf)', -5, '1.1s,1s', '#fff')}>Design Engineer ✦</span>
           <span className="sticker" style={sticker(420, 660, 'var(--pink)', 4, '1.3s,1s')}>{t('about.sticker.since')}</span>
           <Spark c="pink" s={64} cls="spin" style={pos(300, 30)} /><Spark c="green" s={44} cls="spin-r" style={pos(590, 360)} /><Spark c="ink" s={28} cls="spin" style={pos(60, 10)} /><Spark c="pink" s={40} cls="spin-r" style={pos(10, 420)} />
         </div>
@@ -56,7 +56,7 @@ export default function About() {
 
         <section><SecHead label={t('about.story')} /><div className="cards cards--4 reveal">
           <Card kicker="2011 — 2015" title={t('about.story.1.t')} body={t('about.story.1.d')} />
-          <Card cls="acard--pink" kicker="2015" title={t('about.story.2.t')} body={t('about.story.2.d')} />
+          <Card cls="acard--pink" kicker="2015 — 2021" title={t('about.story.2.t')} body={t('about.story.2.d')} />
           <Card kicker={t('about.story.3.k')} title={t('about.story.3.t')} body={t('about.story.3.d')} />
           <Card cls="acard--pink" kicker={t('about.story.4.k')} title="UI Designer & Front-end" body={t('about.story.4.d')} />
         </div></section>
@@ -69,8 +69,6 @@ export default function About() {
           <Focus cls="green" n={4} title="Front-end" body={t('about.focus.4.d')} chips={tl('about.focus.4.chips')} star="pink" />
           <Focus cls="soft" n={5} title={t('about.focus.5.t')} body={t('about.focus.5.d')} chips={tl('about.focus.5.chips')} star="ink" />
         </div></section>
-
-        <section><SecHead label={t('about.does')} /><div className="reveal"><Chips items={tl('about.does.list')} /></div></section>
 
         <section><SecHead label={t('about.interests')} /><div className="interests reveal">
           {tl('about.interests.list').map((x, i) => { const c = interestColors[i]; return <span className="interest" key={x} style={{ '--n': i, background: c === 'ink' ? 'var(--dsurf)' : c === 'green' ? 'var(--green-fill)' : `var(--${c})`, color: c === 'ink' || c === 'green' ? '#fff' : undefined } as Vars}>{x}</span>; })}
@@ -92,10 +90,6 @@ export default function About() {
 
         <section className="fora"><SecHead label={t('about.out')} /><p className="fora__sub">{t('about.out.sub')}</p><FolderStage /></section>
 
-        <section><SecHead label={t('about.profile')} /><div className="words reveal">
-          {(() => { const w = tl('about.profile.words'); return <><b>{w[0]}</b><Spark c="pink" s={48} cls="spin" /><b className="o">{w[1]}</b><Spark c="green" s={48} cls="spin-r" /><b className="g">{w[2]}</b><Spark c="ink" s={48} cls="spin" /><b className="o">{w[3]}</b><Spark c="pink" s={48} cls="spin-r" /></>; })()}
-        </div></section>
-
       </div>
 
       <ContactStage>{on => (<>
@@ -104,7 +98,8 @@ export default function About() {
             <a className="btn btn--pink" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp <Arrow d="ne" /></a>
             <a className="btn btn--light" href={site.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow d="ne" /></a>
             <a className="btn btn--light" href={site.behance} target="_blank" rel="noopener">Behance <Arrow d="ne" /></a>
-            <a className="btn btn--light" href={`mailto:${site.email}`}>{t('common.email')} <Arrow d="ne" /></a></div>
+            <a className="btn btn--light" href={`mailto:${site.email}`}>{t('common.email')} <Arrow d="ne" /></a>
+            <a className="btn btn--light" href={asset('curriculo-beatriz.pdf')} download>{t('cta.cv')}</a></div>
         </>)}</ContactStage>
     </main>
   );
