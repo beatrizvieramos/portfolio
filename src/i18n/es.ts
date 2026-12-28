@@ -131,7 +131,7 @@ export const es: Partial<Dict> = {
   'case.tools': 'Herramientas',
   'case.screens': 'Pantallas',
   'case.mobile': 'Móvil',
-  'case.site': 'Ver sitio en línea',
+  'case.play': 'Armar un helado', 'case.site': 'Ver sitio en línea',
   'case.behance': 'Ver presentación completa en Behance',
   'case.back': 'Volver a los proyectos',
   'case.next': 'Siguiente: {title}',

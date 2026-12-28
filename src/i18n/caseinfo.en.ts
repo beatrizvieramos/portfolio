@@ -1,6 +1,17 @@
 import type { CaseInfo } from './caseinfo.pt';
 
 export const caseInfoEN: Record<string, CaseInfo> = {
+  'pingo': {
+    pitch: 'A gelato brand with a website where you build your own ice cream.',
+    brief: 'Create a whole brand for a fictional gelato shop and turn the most fun part of the visit, building the ice cream, into something you can try in the browser.',
+    did: [
+      'Created the name, slogan, mascot and visual identity.',
+      'Designed the website, with a flavor carousel in the hero, the making process, flavors, delivery, visit and contact.',
+      'Built the counter where you pick the base, scoops, sauce and topping and see the order total.',
+      'Developed the front-end in HTML, CSS and JavaScript.',
+    ],
+    out: ['Published website, with ice cream builder', 'Versions for desktop and mobile'],
+  },
   'arcane-t1': {
     pitch: 'A conceptual website where each character changes the color, the copy and the mood of the page.',
     brief: 'There is no official website for the series. The challenge was to imagine what crossing this universe in the browser would feel like, with a page whose atmosphere changes with each chosen character.',

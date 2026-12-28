@@ -29,6 +29,7 @@ export default function ProjectPage() {
         {info && <p className="case-hero__pitch">{info.pitch}</p>}
         {(c.site || c.behance) && <div className="case-links">
           {c.site && <a className="btn btn--pink case-site" href={c.site} target="_blank" rel="noopener">{t('case.site')} <Arrow d="ne" /></a>}
+          {c.play && <a className="btn btn--dark case-play" href={c.play} target="_blank" rel="noopener">{t('case.play')} <Arrow d="ne" /></a>}
           {c.behance && <a className="btn btn--dark case-behance" href={c.behance} target="_blank" rel="noopener">{t('case.behance')} <Arrow d="ne" /></a>}
         </div>}
       </section>

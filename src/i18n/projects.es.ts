@@ -1,6 +1,17 @@
 import type { ProjectI18n } from './projects.en';
 
 export const projectsES: Record<string, ProjectI18n> = {
+  'pingo': {
+    pitch: `Marca y sitio de una heladería ficticia, con un mostrador donde armas tu propio helado.`,
+    cat: `Website`,
+    lead: `Proyecto conceptual de marca y sitio para Pingo, una heladería de gelato que no existe: nombre, mascota, identidad y un sitio en el que puedes armar tu propio helado. La dirección, los precios y los testimonios son de ejemplo.`,
+    paras: [
+      `El destacado es el "Monte o seu" (arma el tuyo): eliges cono o vaso, apilas las bolas con el cursor o el toque, viertes la salsa, espolvoreas el topping, sigues el valor del pedido y descargas la foto de tu pingo.`,
+      `La marca nace del momento en que el gelato empieza a escurrir, con el eslogan "come antes que pingue" (come antes de que gotee) y una mascota en forma de gota. Las imágenes fueron generadas con IA y curadas por mí.`,
+    ],
+    role: [`Branding`, `UI Design`, `Front-end`, `Motion`],
+    caps: [`Arma el tuyo · Bolas, salsa y pedido listo`, `Home · Desktop`],
+  },
   'arcane-t1': {
     pitch: `Sitio conceptual de la serie Arcane, con siete personajes y siete temas.`,
     cat: `Website`,

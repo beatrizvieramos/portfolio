@@ -1,6 +1,17 @@
 export interface ProjectI18n { pitch?: string; cat?: string; tags?: string[]; lead?: string; paras?: string[]; role?: string[]; caps?: string[]; mobileCap?: string }
 
 export const projectsEN: Record<string, ProjectI18n> = {
+  'pingo': {
+    pitch: `Brand and website for a fictional ice cream shop, with a counter where you build your own ice cream.`,
+    cat: `Website`,
+    lead: `Concept brand and website project for Pingo, a gelato shop that does not exist: name, mascot, identity and a website where you can build your own ice cream. Address, prices and testimonials are placeholders.`,
+    paras: [
+      `The highlight is "Monte o seu" (build your own): pick a cone or a cup, stack the scoops with cursor or touch, pour the sauce, sprinkle the topping, follow the order total and download a picture of your pingo.`,
+      `The brand is born from the moment gelato starts to drip, with the slogan "come antes que pingue" (eat it before it drips) and a drop-shaped mascot. The images were generated with AI and curated by me.`,
+    ],
+    role: [`Branding`, `UI Design`, `Front-end`, `Motion`],
+    caps: [`Build your own · Scoops, sauce and finished order`, `Home · Desktop`],
+  },
   'arcane-t1': {
     pitch: `Conceptual website for the series Arcane, with seven characters and seven themes.`,
     cat: `Website`,

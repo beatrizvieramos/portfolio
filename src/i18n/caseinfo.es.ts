@@ -1,6 +1,17 @@
 import type { CaseInfo } from './caseinfo.pt';
 
 export const caseInfoES: Record<string, CaseInfo> = {
+  'pingo': {
+    pitch: 'Marca de gelato con un sitio donde armas tu propio helado.',
+    brief: 'Crear una marca completa para una heladería ficticia y convertir la parte más divertida de la visita, armar el helado, en algo que se pueda probar en el navegador.',
+    did: [
+      'Creé el nombre, el eslogan, la mascota y la identidad visual.',
+      'Diseñé el sitio, con carrusel de sabores en el hero, proceso, sabores, entrega, visita y contacto.',
+      'Construí el mostrador donde se elige base, bolas, salsa y topping y se ve el valor del pedido.',
+      'Desarrollé el front-end en HTML, CSS y JavaScript.',
+    ],
+    out: ['Sitio publicado, con armado del helado', 'Versiones para desktop y mobile'],
+  },
   'arcane-t1': {
     pitch: 'Sitio conceptual en el que cada personaje cambia el color, el texto y el clima de la página.',
     brief: 'No existe un sitio oficial de la serie. El desafío fue imaginar cómo sería recorrer ese universo en el navegador, con una página que cambiara de atmósfera con cada personaje elegido.',

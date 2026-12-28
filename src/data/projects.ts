@@ -3,12 +3,17 @@
 // Para publicar um site no ar em um projeto: preencha `live` (o card passa a abrir o link) e a página interna deixa de ser usada.
 
 export interface Shot { cap: string; files: string[]; split?: boolean }
-export interface CaseStudy { lead: string; paras: string[]; role?: string[]; tools?: string[]; desktop?: Shot[]; mobile?: string[]; mobileCap?: string; video?: { src: string; poster: string }; behance?: string; site?: string }
+export interface CaseStudy { lead: string; paras: string[]; role?: string[]; tools?: string[]; desktop?: Shot[]; mobile?: string[]; mobileCap?: string; video?: { src: string; poster: string }; behance?: string; site?: string; play?: string }
 export interface Project { slug: string; pitch?: string; title: string; cat: string; tags: string[]; scene: { a: string; b?: string }; bg: string; dark?: boolean; live?: string; study?: boolean; case?: CaseStudy }
 
 const S = (a: string, b?: string) => ({ a, b });
 
 export const projects: Project[] = [
+  { slug: 'pingo', pitch: "Marca e site de uma sorveteria fictícia, com um balcão onde você monta o próprio sorvete.", title: 'Pingo · Sorveteria Conceitual', cat: 'Website', tags: ['UI Design', 'Branding', 'Front-end', 'Motion'], scene: S('pingo-a', 'pingo-b'), bg: '#4A0B22', dark: true, study: true,
+    case: { site: 'https://pingo.biatrizportfolio.com.br/', play: 'https://pingo.biatrizportfolio.com.br/#balcao', lead: 'Projeto conceitual de marca e site para a Pingo, uma sorveteria de gelato que não existe: nome, mascote, identidade e um site em que dá para montar o próprio sorvete. Endereço, preços e depoimentos são de exemplo.',
+      paras: ['O destaque é o "Monte o seu": você escolhe casquinha ou copo, empilha as bolas com o cursor ou o toque, derrama a calda, polvilha o topping, acompanha o valor do pedido e baixa a foto do seu pingo.', 'A marca nasce do momento em que o gelato começa a escorrer, com o slogan "come antes que pingue" e um mascote em forma de gota. As imagens foram geradas com IA e curadas por mim.'],
+      role: ['Branding', 'UI Design', 'Front-end', 'Motion'], tools: ['Figma', 'HTML', 'CSS', 'JavaScript'],
+      desktop: [{ cap: 'Monte o seu · Bolas, calda e pedido pronto', files: ['pg-j1', 'pg-j2', 'pg-j3'], split: true }, { cap: 'Home · Desktop', files: ['pg-d1', 'pg-d2', 'pg-d3'] }], mobile: ['pg-m1', 'pg-m2', 'pg-m3'] } },
   { slug: 'arcane-t1', pitch: "Site conceitual da série Arcane, com sete personagens e sete temas.", title: 'Arcane · Site Conceitual', cat: 'Website', tags: ['UI Design', 'Webdesigner', 'Design System', 'Motion'], scene: S('arcane-a', 'arcane-b'), bg: '#0F0D12', dark: true, study: true,
     case: { behance: 'https://www.behance.net/gallery/259827809/Arcane-Site-Conceitual-UIUX-Design-System', lead: 'Estudo pessoal de um site conceitual para a série Arcane: não existe um site oficial da série, então desenhei como seria entrar em Piltover e Zaun pelo navegador, com sete personagens e sete temas que mudam a cor, o texto e o clima da página. Conceito independente, sem vínculo com a Riot Games, a Fortiche ou a Netflix.',
       paras: ['A home segue a jornada da série: hero com troca de personagem (Jinx, Vi, Caitlyn, Jayce, Viktor, Silco e Ekko), mundos em cartões que se erguem ao passar o mouse, a história em três atos, o elenco com seletor de temas, a cena em loop do Silco, a vitrola, os nove episódios e um rodapé em grafite. Cada escolha de personagem troca paleta, texto e atmosfera juntos.',
@@ -203,7 +208,7 @@ export const site = {
 };
 
 // Projetos de destaque (ordem de exibição): abrem o filtro 'Todos' na home e na listagem
-export const FEATURED_SLUGS = ['gerador-de-criativos', 'hacasa-personalize', 'gerador-de-landing-pages', 'gsp', 'stanza', 'skill-mapa-de-conteudo', 'coraline-movie', 'renascimento', 'arcane-t1'];
+export const FEATURED_SLUGS = ['gerador-de-criativos', 'hacasa-personalize', 'gerador-de-landing-pages', 'gsp', 'stanza', 'skill-mapa-de-conteudo', 'pingo', 'coraline-movie', 'renascimento', 'arcane-t1'];
 export const featuredProjects = FEATURED_SLUGS.map(slug => projects.find(p => p.slug === slug)!);
 // destaques primeiro, depois o restante na ordem original
 export const projectsByRelevance = [...featuredProjects, ...projects.filter(p => !FEATURED_SLUGS.includes(p.slug))];

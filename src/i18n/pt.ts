@@ -142,7 +142,7 @@ export const pt = {
   'case.tools': 'Ferramentas',
   'case.screens': 'Telas',
   'case.mobile': 'Mobile',
-  'case.site': 'Ver site no ar',
+  'case.play': 'Montar um sorvete', 'case.site': 'Ver site no ar',
   'case.behance': 'Ver apresentação completa no Behance',
   'case.back': 'Voltar aos projetos',
   'case.next': 'Próximo: {title}',

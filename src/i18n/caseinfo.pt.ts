@@ -3,6 +3,17 @@
 export interface CaseInfo { pitch: string; brief: string; did: string[]; out: string[] }
 
 export const caseInfoPT: Record<string, CaseInfo> = {
+  'pingo': {
+    pitch: 'Marca de gelato com um site em que você monta o próprio sorvete.',
+    brief: 'Criar uma marca inteira para uma sorveteria fictícia e transformar a parte mais gostosa da visita, montar o sorvete, em algo que dá para testar no navegador.',
+    did: [
+      'Criei o nome, o slogan, o mascote e a identidade visual.',
+      'Desenhei o site, com carrossel de sabores no hero, processo, sabores, entrega, visita e contato.',
+      'Construí o balcão em que se escolhe base, bolas, calda e topping e se vê o valor do pedido.',
+      'Desenvolvi o front-end em HTML, CSS e JavaScript.',
+    ],
+    out: ['Site publicado, com montagem do sorvete', 'Versões para desktop e celular'],
+  },
   'arcane-t1': {
     pitch: 'Site conceitual em que cada personagem muda a cor, o texto e o clima da página.',
     brief: 'Não existe um site oficial da série. O desafio foi imaginar como seria atravessar esse universo pelo navegador, com uma página que mudasse de atmosfera a cada personagem escolhido.',
