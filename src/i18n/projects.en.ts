@@ -6,11 +6,11 @@ export const projectsEN: Record<string, ProjectI18n> = {
     cat: `Website`,
     lead: `Concept brand and website project for Pingo, a gelato shop that does not exist: name, mascot, identity and a website where you can build your own ice cream. Address, prices and testimonials are placeholders.`,
     paras: [
-      `The highlight is "Monte o seu" (build your own): pick a cone or a cup, stack the scoops with cursor or touch, pour the sauce, sprinkle the topping, follow the order total and download a picture of your pingo.`,
+      `The highlight is "Monte o seu" (build your own): pick a cone or a cup, stack the scoops with cursor or touch, pour the sauce, sprinkle the topping, follow the order total and download a picture of your pingo. On tablet and phone, the menu opens full screen, cards rearrange and sequences become carousels.`,
       `The brand is born from the moment gelato starts to drip, with the slogan "come antes que pingue" (eat it before it drips) and a drop-shaped mascot. The images were generated with AI and curated by me.`,
     ],
     role: [`Branding`, `UI Design`, `Front-end`, `Motion`],
-    caps: [`Build your own · Scoops, sauce and finished order`, `Home · Desktop`],
+    caps: [`Build your own · Scoops, sauce and finished order`, `Home · Desktop`, `Tablet · Cover, steps and flavours in two columns`, `Phone · Open menu, carousel and cards`],
   },
   'arcane-t1': {
     pitch: `Conceptual website for the series Arcane, with seven characters and seven themes.`,

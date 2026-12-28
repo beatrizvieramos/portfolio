@@ -57,7 +57,9 @@ export default function ProjectPage() {
       <section className="shots"><div className="sec-head" style={{ marginBottom: 0 }}><div className="h3"><span>/</span>{t('case.screens')}</div></div>
         {(c.desktop || []).map((g, gi) => (
           <figure className="reveal" key={g.cap}><figcaption className="label">{txt.caps[gi] || g.cap}</figcaption>
-            {g.split
+            {g.device
+              ? <div className={`devices devices--${g.device}`}>{g.files.map(f => <div className="device" key={f}><img src={img(f)} alt={t('case.imgAlt', { title: p.title, cap: txt.caps[gi] || g.cap })} loading="lazy" /></div>)}</div>
+              : g.split
               ? <div className="browser-stack">{g.files.map(f => <div className="browser" key={f}><div className="browser__bar"><Dots /></div><img key={f} src={img(f)} alt={t('case.imgAlt', { title: p.title, cap: txt.caps[gi] || g.cap })} loading="lazy" /></div>)}</div>
               : <div className="browser"><div className="browser__bar"><Dots /></div>{g.files.map(f => <img key={f} src={img(f)} alt={t('case.imgAlt', { title: p.title, cap: txt.caps[gi] || g.cap })} loading="lazy" />)}</div>}</figure>
         ))}
