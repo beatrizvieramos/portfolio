@@ -66,10 +66,16 @@ export default function ProjectPage() {
         )}
       </section>
       <section className="wrap case-nav">
-        <Link className="btn btn--outline" to="/projetos"><Arrow d="left" /> {t('case.back')}</Link>
-        {next.live
-          ? <a className="case-next" href={next.live} target="_blank" rel="noopener"><span className="label">{t('case.nextLabel')}</span><span className="case-next__t h3">{next.title} <Arrow d="ne" /></span><Scene p={next} /></a>
-          : <Link className="case-next" to={`/projetos/${next.slug}`}><span className="label">{t('case.nextLabel')}</span><span className="case-next__t h3">{next.title} <Arrow d="ne" /></span><Scene p={next} /></Link>}
+        <div className="case-close">
+          <div className="case-close__txt">
+            <span className="label">{t('case.nextLabel')}</span>
+            {next.live
+              ? <a className="case-next" href={next.live} target="_blank" rel="noopener"><span className="case-next__t h3">{next.title} <Arrow d="ne" /></span></a>
+              : <Link className="case-next" to={`/projetos/${next.slug}`}><span className="case-next__t h3">{next.title} <Arrow d="ne" /></span></Link>}
+            <Link className="btn btn--outline case-back" to="/projetos"><Arrow d="left" /> {t('case.back')}</Link>
+          </div>
+          <div className="case-close__img" aria-hidden="true"><Scene p={next} /></div>
+        </div>
       </section>
       <ContactStage>{on => (<>
           <TypeOn on={on} text={t('about.type')} hi={t('about.typeHi')} />

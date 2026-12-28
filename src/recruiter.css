@@ -71,13 +71,7 @@
 .case-brief ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .case-brief li{position:relative;padding-left:22px;font-size:17px;line-height:1.5}
 .case-brief li::before{content:'✦';position:absolute;left:0;top:.05em;color:var(--green);font-size:.9em}
-.case-nav{display:grid!important;grid-template-columns:1fr;gap:28px;justify-items:start}
-.case-next{display:block;width:100%;max-width:640px;margin-left:auto;padding:24px;border:1.5px solid var(--line);border-radius:32px;transition:border-color .25s,transform .25s}
-.case-next:hover{border-color:var(--ink);transform:translateY(-4px)}
-.case-next .label{color:var(--gray);display:block}
-.case-next__t{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
-.case-next .scene{border-radius:20px}
-@media (max-width:980px){.case-brief{grid-template-columns:1fr;gap:36px;padding:56px var(--pad)}.case-next{max-width:none}}
+@media (max-width:980px){.case-brief{grid-template-columns:1fr;gap:36px;padding:56px var(--pad)}}
 
 /* ---- projetos no mobile ---- */
 .more{display:flex;justify-content:center;margin-top:32px}
