@@ -10,7 +10,7 @@ export const projectsES: Record<string, ProjectI18n> = {
       `La marca nace del momento en que el gelato empieza a escurrir, con el eslogan "come antes que pingue" (come antes de que gotee) y una mascota en forma de gota. Las imágenes fueron generadas con IA y curadas por mí.`,
     ],
     role: [`Branding`, `UI Design`, `Front-end`, `Motion`],
-    caps: [`Arma el tuyo · Bolas, salsa y pedido listo`, `Home · Desktop`, `Tablet · Portada, etapas y sabores en dos columnas`, `Celular · Menú abierto, carrusel y tarjetas`],
+    caps: [`Arma el tuyo · Bolas, salsa y pedido listo`, `Home · Desktop`, `Tablet · Portada, etapas y sabores en dos columnas`, `Móvil · Portada, menú, tarjetas, carrusel y mostrador`],
   },
   'arcane-t1': {
     pitch: `Sitio conceptual de la serie Arcane, con siete personajes y siete temas.`,

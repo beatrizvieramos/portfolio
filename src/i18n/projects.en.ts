@@ -10,7 +10,7 @@ export const projectsEN: Record<string, ProjectI18n> = {
       `The brand is born from the moment gelato starts to drip, with the slogan "come antes que pingue" (eat it before it drips) and a drop-shaped mascot. The images were generated with AI and curated by me.`,
     ],
     role: [`Branding`, `UI Design`, `Front-end`, `Motion`],
-    caps: [`Build your own · Scoops, sauce and finished order`, `Home · Desktop`, `Tablet · Cover, steps and flavours in two columns`, `Phone · Open menu, carousel and cards`],
+    caps: [`Build your own · Scoops, sauce and finished order`, `Home · Desktop`, `Tablet · Cover, steps and flavours in two columns`, `Mobile · Cover, menu, cards, carousel and counter`],
   },
   'arcane-t1': {
     pitch: `Conceptual website for the series Arcane, with seven characters and seven themes.`,
