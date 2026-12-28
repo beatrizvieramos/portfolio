@@ -98,11 +98,11 @@ export const projectsEN: Record<string, ProjectI18n> = {
     cat: `Website`,
     lead: `Institutional site of Alfama Web, the digital solutions agency, redesigned in Figma as a complete system of pages and components.`,
     paras: [
-      `The project covers Home, About, Solutions (with pages for Websites, Real Estate Simulator, Landing Pages, Web App, Intranets and CRM Integration), Projects, Blog, article, Contact and Privacy Policy, in Desktop, Tablet and Mobile versions.`,
+      `The project covers Home, About, Solutions (with pages for Artificial Intelligence, Custom Systems, Websites, Real Estate Simulator, Landing Pages, Web App, Intranets and CRM Integration), Projects, Blog with search, article, Contact, Privacy Policy and state pages (404, thank you and form error), in Desktop, Tablet and Mobile versions.`,
       `It includes a component library, color, spacing and radius variables, text styles (Geist, Inter and Geist Mono), a motion specification and a handoff document for development.`,
     ],
     role: [`UI Design`, `Design System`, `Prototyping`],
-    caps: [`Home`, `Projects`],
+    caps: [`Home`, `About`, `Solutions`, `Projects`, `Contact`],
   },
   'gerador-de-criativos': {
     pitch: `The broker picks the development and downloads the official artwork, already with name, phone and license number.`,
