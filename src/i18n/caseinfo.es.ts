@@ -10,7 +10,7 @@ export const caseInfoES: Record<string, CaseInfo> = {
       `Organicé colores, tipografía, espaciados y componentes en un design system.`,
       `Armé el prototipo con navegación por secciones, formulario en modal, enlaces y motion.`,
     ],
-    out: [`Home para Desktop, Tablet y Mobile, con menú y formulario`, `Prototipo con motion en Figma`],
+    out: [`Home para Desktop, Tablet y Mobile, con menú y formulario`, `Prototipo con motion en Figma`, `Nuevo sitio publicado`],
   },
   'pingo': {
     pitch: 'Marca de gelato con un sitio donde armas tu propio helado.',

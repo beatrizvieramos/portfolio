@@ -12,7 +12,7 @@ export const caseInfoPT: Record<string, CaseInfo> = {
       `Organizei cores, tipografia, espaçamentos e componentes em um design system.`,
       `Montei o protótipo com navegação por seções, formulário em modal, links e motion.`,
     ],
-    out: [`Home para Desktop, Tablet e Mobile, com menu e formulário`, `Protótipo com motion no Figma`],
+    out: [`Home para Desktop, Tablet e Mobile, com menu e formulário`, `Protótipo com motion no Figma`, `Novo site no ar`],
   },
   'pingo': {
     pitch: 'Marca de gelato com um site em que você monta o próprio sorvete.',
