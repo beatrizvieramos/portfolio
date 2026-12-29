@@ -1,6 +1,17 @@
 export interface ProjectI18n { pitch?: string; cat?: string; tags?: string[]; lead?: string; paras?: string[]; role?: string[]; caps?: string[]; mobileCap?: string }
 
 export const projectsEN: Record<string, ProjectI18n> = {
+  'golden-aracatuba': {
+    pitch: `Website redesign for a gated subdivision in Araçatuba, built around the brand's hexagon.`,
+    cat: `Website`,
+    lead: `Redesign of the website for Golden Araçatuba, a gated subdivision in the countryside of São Paulo state, Brazil. The content of the current site was kept and the work focused on visuals, icons and motion.`,
+    paras: [
+      `The home follows the order of the site: hero, video, introduction, leisure area, location, nearby places, map, project, construction photos, security and a closing call. The brand hexagon becomes the graphic element that ties the page together, framing the hero, shaping the video button and floating in the background, with a palette of orange, brown and cream, Bricolage Grotesque for headings and Hanken Grotesk for body text.`,
+      `The prototype includes the menu that scrolls to each section, the "Quero ser Golden" (I want to be Golden) contact form in a modal, links to Waze, Google Maps, social media and WhatsApp, and the motion, with a car driving along the nearby-places route. The file has variables, styles and components, plus screens for desktop, tablet and mobile.`,
+    ],
+    role: [`UI Design`, `Webdesigner`, `Design System`, `Motion`],
+    caps: [`Home · Desktop`, `Contact form in a modal`, `Tablet · Hero, leisure area and project`],
+  },
   'pingo': {
     pitch: `Brand and website for a fictional ice cream shop, with a counter where you build your own ice cream.`,
     cat: `Website`,

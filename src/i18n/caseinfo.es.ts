@@ -1,6 +1,17 @@
 import type { CaseInfo } from './caseinfo.pt';
 
 export const caseInfoES: Record<string, CaseInfo> = {
+  'golden-aracatuba': {
+    pitch: `Rediseño de un loteo cerrado con el hexágono de la marca en toda la página.`,
+    brief: `Renovar la imagen del sitio de Golden Araçatuba sin cambiar lo que dice: textos, números, leyendas, enlaces e imágenes siguen el contenido actual.`,
+    did: [
+      `Rediseñé la home completa, manteniendo el orden de las secciones del sitio.`,
+      `Convertí el hexágono de la marca en marco, botón y adorno.`,
+      `Organicé colores, tipografía, espaciados y componentes en un design system.`,
+      `Armé el prototipo con navegación por secciones, formulario en modal, enlaces y motion.`,
+    ],
+    out: [`Home para Desktop, Tablet y Mobile, con menú y formulario`, `Prototipo con motion en Figma`],
+  },
   'pingo': {
     pitch: 'Marca de gelato con un sitio donde armas tu propio helado.',
     brief: 'Crear una marca completa para una heladería ficticia y convertir la parte más divertida de la visita, armar el helado, en algo que se pueda probar en el navegador.',

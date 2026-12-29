@@ -3,6 +3,17 @@
 export interface CaseInfo { pitch: string; brief: string; did: string[]; out: string[] }
 
 export const caseInfoPT: Record<string, CaseInfo> = {
+  'golden-aracatuba': {
+    pitch: `Redesign de loteamento fechado com o hexágono da marca em toda a página.`,
+    brief: `Renovar o visual do site do Golden Araçatuba sem mudar o que ele diz: textos, números, legendas, links e imagens seguem o conteúdo atual.`,
+    did: [
+      `Redesenhei a home inteira, mantendo a ordem das seções do site.`,
+      `Transformei o hexágono da marca em moldura, botão e ornamento.`,
+      `Organizei cores, tipografia, espaçamentos e componentes em um design system.`,
+      `Montei o protótipo com navegação por seções, formulário em modal, links e motion.`,
+    ],
+    out: [`Home para Desktop, Tablet e Mobile, com menu e formulário`, `Protótipo com motion no Figma`],
+  },
   'pingo': {
     pitch: 'Marca de gelato com um site em que você monta o próprio sorvete.',
     brief: 'Criar uma marca inteira para uma sorveteria fictícia e transformar a parte mais gostosa da visita, montar o sorvete, em algo que dá para testar no navegador.',

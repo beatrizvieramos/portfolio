@@ -1,6 +1,17 @@
 import type { ProjectI18n } from './projects.en';
 
 export const projectsES: Record<string, ProjectI18n> = {
+  'golden-aracatuba': {
+    pitch: `Rediseño del sitio de un loteo cerrado en Araçatuba, con el hexágono de la marca como hilo conductor.`,
+    cat: `Website`,
+    lead: `Rediseño del sitio de Golden Araçatuba, un loteo cerrado en el interior del estado de São Paulo, Brasil. Se mantuvo el contenido del sitio actual y el trabajo se centró en lo visual, los íconos y el movimiento.`,
+    paras: [
+      `La home sigue el orden del sitio: portada, video, presentación, área de recreo, ubicación, cercanías, mapa, proyecto, fotos de la obra, seguridad y llamada final. El hexágono de la marca se vuelve el elemento gráfico que une la página, en el marco de la portada, en el botón del video y en los adornos del fondo, con una paleta de naranja, marrón y crema, Bricolage Grotesque en los títulos y Hanken Grotesk en el texto.`,
+      `El prototipo incluye el menú con desplazamiento a cada sección, el formulario "Quero ser Golden" (quiero ser Golden) en un modal, los enlaces a Waze, Google Maps, redes sociales y WhatsApp y el motion, con el auto que recorre el trayecto de las cercanías. El archivo tiene variables, estilos y componentes, además de pantallas para desktop, tablet y mobile.`,
+    ],
+    role: [`UI Design`, `Webdesigner`, `Design System`, `Motion`],
+    caps: [`Home · Desktop`, `Formulario de contacto en modal`, `Tablet · Portada, área de recreo y proyecto`],
+  },
   'pingo': {
     pitch: `Marca y sitio de una heladería ficticia, con un mostrador donde armas tu propio helado.`,
     cat: `Website`,

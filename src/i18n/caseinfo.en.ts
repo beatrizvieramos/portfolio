@@ -1,6 +1,17 @@
 import type { CaseInfo } from './caseinfo.pt';
 
 export const caseInfoEN: Record<string, CaseInfo> = {
+  'golden-aracatuba': {
+    pitch: `A gated subdivision redesign with the brand hexagon across the whole page.`,
+    brief: `Refresh the look of the Golden Araçatuba website without changing what it says: texts, numbers, captions, links and images follow the current content.`,
+    did: [
+      `Redesigned the whole home page, keeping the section order of the site.`,
+      `Turned the brand hexagon into frame, button and ornament.`,
+      `Organized colors, typography, spacing and components into a design system.`,
+      `Built the prototype with section navigation, a contact form in a modal, links and motion.`,
+    ],
+    out: [`Home for Desktop, Tablet and Mobile, with menu and form`, `Prototype with motion in Figma`],
+  },
   'pingo': {
     pitch: 'A gelato brand with a website where you build your own ice cream.',
     brief: 'Create a whole brand for a fictional gelato shop and turn the most fun part of the visit, building the ice cream, into something you can try in the browser.',
