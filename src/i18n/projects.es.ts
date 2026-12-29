@@ -6,11 +6,12 @@ export const projectsES: Record<string, ProjectI18n> = {
     cat: `Website`,
     lead: `Proyecto conceptual de marca y sitio para Pingo, una heladería de gelato que no existe: nombre, mascota, identidad y un sitio en el que puedes armar tu propio helado. La dirección, los precios y los testimonios son de ejemplo.`,
     paras: [
-      `El destacado es el "Monte o seu" (arma el tuyo): eliges cono o vaso, apilas las bolas con el cursor o el toque, viertes la salsa, espolvoreas el topping, sigues el valor del pedido y descargas la foto de tu pingo. En el pie de página, la tarjeta "Pingando hoje" cambia de sabor, color y precio según el día de la semana. En tablet y celular, el menú se abre a pantalla completa, las tarjetas se reorganizan y las secuencias se vuelven carruseles.`,
+      `El destacado es el "Monte o seu" (arma el tuyo): eliges cono o vaso, apilas las bolas con el cursor o el toque, viertes la salsa, espolvoreas el topping, sigues el valor del pedido y descargas la foto de tu pingo. El mostrador parece un juego de heladería: la mascota atiende, los sabores están en cubetas y el pedido sale en una comanda. En el pie de página, la tarjeta "Pingando hoje" cambia de sabor, color y precio según el día de la semana. En tablet y celular, el menú se abre a pantalla completa, las tarjetas se reorganizan y las secuencias se vuelven carruseles.`,
+      `Las pantallas de apoyo también cuentan que es un proyecto de estudio: el formulario muestra una carga y un agradecimiento, los botones de WhatsApp abren un aviso de proyecto ficticio y las direcciones que no existen caen en una página 404 con la mascota derretida.`,
       `La marca nace del momento en que el gelato empieza a escurrir, con el eslogan "come antes que pingue" (come antes de que gotee) y una mascota en forma de gota. Las imágenes fueron generadas con IA y curadas por mí.`,
     ],
     role: [`Branding`, `UI Design`, `Front-end`, `Motion`],
-    caps: [`Arma el tuyo · Bolas, salsa y pedido listo`, `Home · Desktop`, `Pie de página · El sabor destacado cambia según el día de la semana`, `Envío del formulario, agradecimiento, aviso de proyecto ficticio y página 404`, `Tablet · Portada, etapas y sabores en dos columnas`, `Móvil · Portada, menú, tarjetas, carrusel y mostrador`],
+    caps: [`Arma el tuyo · Bolas, salsa y pedido listo`, `Home · Desktop`, `Pie de página · El sabor destacado cambia según el día de la semana`, `Envío del formulario, agradecimiento, aviso de proyecto ficticio y página 404`, `Tablet · Portada, etapas y sabores en dos columnas`, `Móvil · Portada, menú, tarjetas, carrusel, mostrador, agradecimiento, aviso y 404`],
   },
   'arcane-t1': {
     pitch: `Sitio conceptual de la serie Arcane, con siete personajes y siete temas.`,

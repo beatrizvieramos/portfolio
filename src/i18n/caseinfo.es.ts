@@ -7,10 +7,11 @@ export const caseInfoES: Record<string, CaseInfo> = {
     did: [
       'Creé el nombre, el eslogan, la mascota y la identidad visual.',
       'Diseñé el sitio, con carrusel de sabores en el hero, proceso, sabores, entrega, visita y contacto.',
-      'Construí el mostrador donde se elige base, bolas, salsa y topping y se ve el valor del pedido.',
+      'Construí el mostrador como un juego de heladería: la mascota atiende, se elige base, bolas, salsa y topping, el pedido sale en una comanda y se puede descargar la foto.',
       'Desarrollé el front-end en HTML, CSS y JavaScript.',
+      'Diseñé las pantallas de apoyo: envío del formulario con agradecimiento, aviso de proyecto ficticio en WhatsApp y página 404.',
     ],
-    out: ['Sitio publicado, con armado del helado', 'Versiones para desktop y mobile'],
+    out: ['Sitio publicado, con armado del helado', 'Versiones para desktop, tablet y mobile'],
   },
   'arcane-t1': {
     pitch: 'Sitio conceptual en el que cada personaje cambia el color, el texto y el clima de la página.',

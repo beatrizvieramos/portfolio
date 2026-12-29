@@ -6,11 +6,12 @@ export const projectsEN: Record<string, ProjectI18n> = {
     cat: `Website`,
     lead: `Concept brand and website project for Pingo, a gelato shop that does not exist: name, mascot, identity and a website where you can build your own ice cream. Address, prices and testimonials are placeholders.`,
     paras: [
-      `The highlight is "Monte o seu" (build your own): pick a cone or a cup, stack the scoops with cursor or touch, pour the sauce, sprinkle the topping, follow the order total and download a picture of your pingo. In the footer, the "Pingando hoje" card swaps flavour, colour and price with the day of the week. On tablet and phone, the menu opens full screen, cards rearrange and sequences become carousels.`,
+      `The highlight is "Monte o seu" (build your own): pick a cone or a cup, stack the scoops with cursor or touch, pour the sauce, sprinkle the topping, follow the order total and download a picture of your pingo. The counter looks like an ice cream shop game: the mascot serves you, flavours sit in tubs and the order comes on a paper ticket. In the footer, the "Pingando hoje" card swaps flavour, colour and price with the day of the week. On tablet and phone, the menu opens full screen, cards rearrange and sequences become carousels.`,
+      `The supporting screens also say it is a study project: the form shows a loading state and a thank-you, the WhatsApp buttons open a fictional project notice, and addresses that do not exist land on a 404 page with the melted mascot.`,
       `The brand is born from the moment gelato starts to drip, with the slogan "come antes que pingue" (eat it before it drips) and a drop-shaped mascot. The images were generated with AI and curated by me.`,
     ],
     role: [`Branding`, `UI Design`, `Front-end`, `Motion`],
-    caps: [`Build your own · Scoops, sauce and finished order`, `Home · Desktop`, `Footer · The featured flavour changes with the day of the week`, `Form sending, thank-you, fictional project notice and 404 page`, `Tablet · Cover, steps and flavours in two columns`, `Mobile · Cover, menu, cards, carousel and counter`],
+    caps: [`Build your own · Scoops, sauce and finished order`, `Home · Desktop`, `Footer · The featured flavour changes with the day of the week`, `Form sending, thank-you, fictional project notice and 404 page`, `Tablet · Cover, steps and flavours in two columns`, `Mobile · Cover, menu, cards, carousel, counter, thank-you, notice and 404`],
   },
   'arcane-t1': {
     pitch: `Conceptual website for the series Arcane, with seven characters and seven themes.`,

@@ -7,10 +7,11 @@ export const caseInfoEN: Record<string, CaseInfo> = {
     did: [
       'Created the name, slogan, mascot and visual identity.',
       'Designed the website, with a flavor carousel in the hero, the making process, flavors, delivery, visit and contact.',
-      'Built the counter where you pick the base, scoops, sauce and topping and see the order total.',
+      'Built the counter as an ice cream shop game: the mascot serves you, you pick the base, scoops, sauce and topping, the order comes on a paper ticket and you can download the picture.',
       'Developed the front-end in HTML, CSS and JavaScript.',
+      'Designed the supporting screens: form sending with a thank-you, a fictional project notice on WhatsApp and a 404 page.',
     ],
-    out: ['Published website, with ice cream builder', 'Versions for desktop and mobile'],
+    out: ['Published website, with ice cream builder', 'Versions for desktop, tablet and mobile'],
   },
   'arcane-t1': {
     pitch: 'A conceptual website where each character changes the color, the copy and the mood of the page.',
